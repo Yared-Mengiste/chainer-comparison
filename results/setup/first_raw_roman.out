@@ -1,0 +1,8 @@
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/roman-petta/src/main.pl:123: user:main compileadd/2: Domain error: `rule_syntax' expected, found `['Premises',[_587308]]' (use (Implication antecedent consequent), with And for multiple statements)

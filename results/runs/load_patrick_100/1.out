@@ -1,0 +1,1 @@
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/patrick/src/main.pl:123: user:main 'tests/kb_100.metta'/0: Domain error: `function_input_arities(STV,[1])' expected, found `2' (while loading MeTTa file)

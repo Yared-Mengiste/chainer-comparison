@@ -1,0 +1,13 @@
+(= (benchmark-rules) (quote (
+  (Sentence ((Implication ($phi) ($phi)) (stv 1.0 1.0)) ((no_inverse idi)))
+  (Sentence ((Implication ($phi) (Implication ($psi) ($phi))) (stv 1.0 1.0)) ((no_inverse a1ii)))
+  (Sentence ((Implication ($phi) (Implication (Implication ($phi) ($psi)) ($psi))) (stv 1.0 1.0)) ((no_inverse ax-mp)))
+  (Sentence ((Implication ($phi) (Implication ($psi) ($phi))) (stv 1.0 1.0)) ((no_inverse ax-1)))
+  (Sentence ((Implication (Implication ($phi) (Implication ($psi) ($chi))) (Implication (Implication ($phi) ($psi)) (Implication ($phi) ($chi)))) (stv 1.0 1.0)) ((no_inverse ax-2)))
+  (Sentence ((Implication (Implication (Not ($phi)) (Not ($psi))) (Implication ($psi) ($phi))) (stv 1.0 1.0)) ((no_inverse ax-3)))
+  (Sentence ((Implication ($phi) (Implication ($psi) (Implication (Implication ($phi) (Implication ($psi) ($chi))) ($chi)))) (stv 1.0 1.0)) ((no_inverse mp2)))
+  (Sentence ((Implication ($phi) (Implication (Implication ($phi) ($psi)) (Implication (Implication ($psi) ($chi)) ($chi)))) (stv 1.0 1.0)) ((no_inverse mp2b)))
+  (Sentence ((Implication ($phi) (Implication ($psi) ($phi))) (stv 1.0 1.0)) ((no_inverse a1i)))
+  (Sentence ((Implication ($phi) (Implication ($psi) (Implication ($chi) ($phi)))) (stv 1.0 1.0)) ((no_inverse 2a1i)))
+)))
+!(BenchCount rules (length (benchmark-rules)))

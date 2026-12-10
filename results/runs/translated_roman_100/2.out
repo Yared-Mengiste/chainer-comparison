@@ -1,0 +1,208 @@
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+(BenchLoaded idi 3)
+(BenchLoaded a1ii 6)
+(BenchLoaded ax-mp 6)
+(BenchLoaded ax-1 4)
+(BenchLoaded ax-2 4)
+(BenchLoaded ax-3 3)
+(BenchLoaded mp2 9)
+(BenchLoaded mp2b 5)
+(BenchLoaded a1i 3)
+(BenchLoaded 2a1i 4)
+(BenchLoaded mp1i 6)
+(BenchLoaded a2i 3)
+(BenchLoaded mpd 5)
+(BenchLoaded imim2i 3)
+(BenchLoaded syl 4)
+(BenchLoaded 3syl 4)
+(BenchLoaded 4syl 4)
+(BenchLoaded mpi 6)
+(BenchLoaded mpisyl 5)
+(BenchLoaded id 3)
+(BenchLoaded idALT 3)
+(BenchLoaded idd 4)
+(BenchLoaded a1d 3)
+(BenchLoaded 2a1d 4)
+(BenchLoaded a1i13 3)
+(BenchLoaded 2a1 3)
+(BenchLoaded a2d 4)
+(BenchLoaded sylcom 4)
+(BenchLoaded syl5com 4)
+(BenchLoaded com12 3)
+(BenchLoaded syl11 4)
+(BenchLoaded syl5 4)
+(BenchLoaded syl6 4)
+(BenchLoaded syl56 4)
+(BenchLoaded syl6com 4)
+(BenchLoaded mpcom 5)
+(BenchLoaded syli 4)
+(BenchLoaded syl2im 4)
+(BenchLoaded syl2imc 4)
+(BenchLoaded pm2.27 4)
+(BenchLoaded mpdd 5)
+(BenchLoaded mpid 5)
+(BenchLoaded mpdi 5)
+(BenchLoaded mpii 6)
+(BenchLoaded syld 4)
+(BenchLoaded syldc 4)
+(BenchLoaded mp2d 5)
+(BenchLoaded a1dd 3)
+(BenchLoaded 2a1dd 4)
+(BenchLoaded pm2.43i 3)
+(BenchLoaded pm2.43d 3)
+(BenchLoaded pm2.43a 3)
+(BenchLoaded pm2.43b 3)
+(BenchLoaded pm2.43 3)
+(BenchLoaded imim2d 3)
+(BenchLoaded imim2 3)
+(BenchLoaded embantd 6)
+(BenchLoaded 3syld 4)
+(BenchLoaded sylsyld 4)
+(BenchLoaded imim12i 5)
+(BenchLoaded imim1i 4)
+(BenchLoaded imim3i 4)
+(BenchLoaded sylc 4)
+(BenchLoaded syl3c 4)
+(BenchLoaded syl6mpi 5)
+(BenchLoaded mpsyl 5)
+(BenchLoaded mpsylsyld 5)
+(BenchLoaded syl6c 4)
+(BenchLoaded syl6ci 4)
+(BenchLoaded syldd 4)
+(BenchLoaded syl5d 4)
+(BenchLoaded syl7 4)
+(BenchLoaded syl6d 4)
+(BenchLoaded syl8 4)
+(BenchLoaded syl9 4)
+(BenchLoaded syl9r 4)
+(BenchLoaded syl10 4)
+(BenchLoaded a1ddd 3)
+(BenchLoaded imim12d 5)
+(BenchLoaded imim1d 4)
+(BenchLoaded imim1 3)
+(BenchLoaded pm2.83 4)
+(BenchLoaded peirceroll 4)
+(BenchLoaded com23 3)
+(BenchLoaded com3r 3)
+(BenchLoaded com13 3)
+(BenchLoaded com3l 3)
+(BenchLoaded pm2.04 3)
+(BenchLoaded com34 3)
+(BenchLoaded com4l 3)
+(BenchLoaded com4t 3)
+(BenchLoaded com4r 3)
+(BenchLoaded com24 3)
+(BenchLoaded com14 3)
+(BenchLoaded com45 4)
+(BenchLoaded com35 3)
+(BenchLoaded com25 3)
+(BenchLoaded com5l 3)
+(BenchLoaded com15 3)
+(BenchLoaded com52l 3)
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true

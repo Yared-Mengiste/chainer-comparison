@@ -1,0 +1,68 @@
+"""Run a benchmark stage serially from the repository root."""
+import argparse
+from pathlib import Path
+import sys
+
+from measure import measure, RUNS, REPEATS
+
+
+def petta(engine, *files):
+    return ["sh", "tests/petta.sh", engine, f"tests/load_{engine}.metta", *map(str, files)]
+
+
+def loads(translated):
+    for engine in ("patrick", "roman"):
+        for size in (10, 100, 500):
+            if translated:
+                file = f"tests/translated/{engine}/kb_{size}.metta"
+                case = f"translated_{engine}_{size}"
+            else:
+                file = "data/metamath_axioms.metta" if size == 500 else f"tests/kb_{size}.metta"
+                case = f"load_{engine}_{size}"
+            measure(case, petta(engine, file))
+
+
+def load_succeeded(engine, size):
+    case = RUNS / f"translated_{engine}_{size}"
+    for trial in range(1, REPEATS + 1):
+        if "Exit status: 0\n" not in (case / f"{trial}.time").read_text():
+            return False
+        out = (case / f"{trial}.out").read_text()
+        if engine == "patrick":
+            accepted = f"(BenchCount rules {size})" in out
+        else:
+            loaded = [line for line in out.splitlines() if line.startswith("(BenchLoaded ")]
+            accepted = len(loaded) == size and all(not line.endswith(" 0)") for line in loaded)
+        if not accepted:
+            return False
+    return True
+
+
+def inference():
+    for engine in ("patrick", "roman"):
+        translated = Path("tests/translated") / engine
+        query = "tests/patrick_derive.metta" if engine == "patrick" else "tests/roman_ax_mp.metta"
+        measure(f"{engine}_ax-mp", petta(engine, translated / "kb_ax-mp.metta",
+                                        translated / "ax_mp_facts.metta", query))
+    for size in (5, 10, 20):
+        measure(f"ben_{size}", [sys.executable, "tests/ben_chain.py", f"tests/translated/ben/chain_{size}.json"])
+    for engine in ("patrick", "roman"):
+        translated = Path("tests/translated") / engine
+        query = "tests/patrick_derive.metta" if engine == "patrick" else "tests/roman_forward.metta"
+        for rules in ("syl", 100, 500):
+            if isinstance(rules, int) and not load_succeeded(engine, rules):
+                print(f"{engine} {rules} blocked during the rule load; see {RUNS}/translated_{engine}_{rules}", flush=True)
+                continue
+            for size in (5, 10, 20):
+                measure(f"{engine}_{size}_{rules}",
+                        petta(engine, translated / f"kb_{rules}.metta", translated / f"chain_{size}.metta", query))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=["raw", "translated", "inference"])
+    stage = parser.parse_args().stage
+    if stage == "inference":
+        inference()
+    else:
+        loads(translated=stage == "translated")
