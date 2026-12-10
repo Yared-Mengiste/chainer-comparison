@@ -67,13 +67,22 @@ def sensitivity():
                           f"tests/patrick_{variant}.metta"))
 
 
+def startup():
+    for engine in ("roman", "patrick"):
+        measure(f"{engine}_startup", petta(engine))
+    measure("ben_startup", [sys.executable, "-c",
+                            "from tests.ben_chain import Knowledge; print(Knowledge.__module__)"])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity"])
+    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup"])
     stage = parser.parse_args().stage
     if stage == "inference":
         inference()
     elif stage == "sensitivity":
         sensitivity()
+    elif stage == "startup":
+        startup()
     else:
         loads(translated=stage == "translated")

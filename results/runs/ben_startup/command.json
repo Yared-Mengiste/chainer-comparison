@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "/home/yared/workspace/qwester/chainer-comparison/.venv/bin/python", "-c", "from tests.ben_chain import Knowledge; print(Knowledge.__module__)"]
