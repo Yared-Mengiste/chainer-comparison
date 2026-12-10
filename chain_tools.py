@@ -38,25 +38,27 @@ def gen(n):
               f"   (Implication (Premises ({a})) (Conclusions ({b}))) (STV 1.0 1.0)))")
 
 
-def score(n, path):
+def score_pairs(n, pairs):
     given, want = facts(n), truth(n)
-    got = set()
-    for line in open(path):
-        p = line.split()
-        if len(p) == 2 and tuple(p) not in given:
-            got.add(tuple(p))
+    got = set(pairs) - given
     correct = got & want
-    precision = len(correct) / len(got) if got else 0.0
-    recall = len(correct) / len(want) if want else 0.0
+    return dict(expected=len(want), emitted=len(got), correct=len(correct),
+                wrong=len(got - want), missed=len(want - got),
+                precision=len(correct) / len(got) if got else 0.0,
+                recall=len(correct) / len(want) if want else 0.0,
+                longest=max((NAMES.index(b) - NAMES.index(a) for a, b in correct), default=0))
+
+
+def score(n, path):
+    with open(path) as source:
+        pairs = (line.split() for line in source)
+        m = score_pairs(n, (tuple(pair) for pair in pairs if len(pair) == 2))
     print(f"chain length      {n}")
-    print(f"expected          {len(want)}")
-    print(f"emitted           {len(got)}")
-    print(f"correct           {len(correct)}")
-    print(f"wrong             {len(got - want)}")
-    print(f"missed            {len(want - got)}")
-    print(f"precision         {precision:.3f}")
-    print(f"recall            {recall:.3f}")
-    print(f"longest found     {max((NAMES.index(b) - NAMES.index(a) for a, b in correct), default=0)} hops")
+    for key in ("expected", "emitted", "correct", "wrong", "missed"):
+        print(f"{key:18}{m[key]}")
+    print(f"precision         {m['precision']:.3f}")
+    print(f"recall            {m['recall']:.3f}")
+    print(f"longest found     {m['longest']} hops")
 
 
 if __name__ == "__main__":

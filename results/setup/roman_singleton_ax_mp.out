@@ -1,0 +1,8 @@
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/roman-petta/src/main.pl:123: user:main 'tests/roman_ax_mp.metta'/0: Type mismatch: got [['sk-val',[['CPU'],[kb,'MAIN','Nil'],['proof-ref',6],[[kb,'MAIN','Nil']|_3647890]],['ev-set',7],16]] but expected ['List','SkeletonValue'] (while loading MeTTa file)

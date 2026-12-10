@@ -1,0 +1,12 @@
+(SELECTED 1 (Sentence ((Implication ($_0) (Implication (Implication ($_0) ($_1)) ($_1))) (stv 1.0 1.0)) ((no_inverse ax-mp))))
+(SELECTED 2 (Sentence ((alpha) (stv 1.0 1.0)) ((no_inverse f_alpha))))
+(SELECTED 3 (Sentence ((Implication (alpha) (bravo)) (stv 1.0 1.0)) ((no_inverse f_alpha_bravo))))
+(SELECTED 4 (Sentence ((Implication (Implication (alpha) ($_0)) ($_0)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha))))
+(SELECTED 5 (Sentence ((Implication (Implication (alpha) ($_0)) ($_0)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha))))
+(SELECTED 6 (Sentence ((bravo) (stv 1.0 1.0)) ((no_inverse f_alpha) (no_inverse f_alpha_bravo))))
+(SELECTED 7 (Sentence ((bravo) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha) (no_inverse f_alpha_bravo))))
+(SELECTED 8 (Sentence ((Implication (Implication (bravo) ($_0)) ($_0)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha) (no_inverse f_alpha_bravo))))
+true
+(BenchCount rules 1)
+(BenchCount facts 2)
+(BenchResult () ((Sentence ((Implication ($_0) (Implication (Implication ($_0) ($_1)) ($_1))) (stv 1.0 1.0)) ((no_inverse ax-mp))) (Sentence ((alpha) (stv 1.0 1.0)) ((no_inverse f_alpha))) (Sentence ((Implication (alpha) (bravo)) (stv 1.0 1.0)) ((no_inverse f_alpha_bravo))) (Sentence ((Implication (Implication (alpha) ($_2)) ($_2)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha))) (Sentence ((Implication (Implication (alpha) ($_3)) ($_3)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha))) (Sentence ((bravo) (stv 1.0 1.0)) ((no_inverse f_alpha) (no_inverse f_alpha_bravo))) (Sentence ((bravo) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha) (no_inverse f_alpha_bravo))) (Sentence ((Implication (Implication (bravo) ($_4)) ($_4)) (stv 1.0 1.0)) ((no_inverse ax-mp) (no_inverse f_alpha) (no_inverse f_alpha_bravo)))))

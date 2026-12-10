@@ -1,0 +1,102 @@
+[
+  {
+    "h": "alpha",
+    "r": "is_a",
+    "t": "bravo"
+  },
+  {
+    "h": "bravo",
+    "r": "is_a",
+    "t": "charlie"
+  },
+  {
+    "h": "charlie",
+    "r": "is_a",
+    "t": "delta"
+  },
+  {
+    "h": "delta",
+    "r": "is_a",
+    "t": "echo"
+  },
+  {
+    "h": "echo",
+    "r": "is_a",
+    "t": "foxtrot"
+  },
+  {
+    "h": "foxtrot",
+    "r": "is_a",
+    "t": "golf"
+  },
+  {
+    "h": "golf",
+    "r": "is_a",
+    "t": "hotel"
+  },
+  {
+    "h": "hotel",
+    "r": "is_a",
+    "t": "india"
+  },
+  {
+    "h": "india",
+    "r": "is_a",
+    "t": "juliett"
+  },
+  {
+    "h": "juliett",
+    "r": "is_a",
+    "t": "kilo"
+  },
+  {
+    "h": "kilo",
+    "r": "is_a",
+    "t": "lima"
+  },
+  {
+    "h": "lima",
+    "r": "is_a",
+    "t": "mike"
+  },
+  {
+    "h": "mike",
+    "r": "is_a",
+    "t": "november"
+  },
+  {
+    "h": "november",
+    "r": "is_a",
+    "t": "oscar"
+  },
+  {
+    "h": "oscar",
+    "r": "is_a",
+    "t": "papa"
+  },
+  {
+    "h": "papa",
+    "r": "is_a",
+    "t": "quebec"
+  },
+  {
+    "h": "quebec",
+    "r": "is_a",
+    "t": "romeo"
+  },
+  {
+    "h": "romeo",
+    "r": "is_a",
+    "t": "sierra"
+  },
+  {
+    "h": "sierra",
+    "r": "is_a",
+    "t": "tango"
+  },
+  {
+    "h": "tango",
+    "r": "is_a",
+    "t": "uniform"
+  }
+]

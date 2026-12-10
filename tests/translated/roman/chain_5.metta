@@ -1,0 +1,5 @@
+!(let $rows (collapse (compileadd kb (: (no_inverse f_alpha_bravo) (Implication (Prop alpha) (Prop bravo)) (STV 1.0 1.0)))) (trace! (BenchLoaded f_alpha_bravo (length $rows)) true))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_bravo_charlie) (Implication (Prop bravo) (Prop charlie)) (STV 1.0 1.0)))) (trace! (BenchLoaded f_bravo_charlie (length $rows)) true))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_charlie_delta) (Implication (Prop charlie) (Prop delta)) (STV 1.0 1.0)))) (trace! (BenchLoaded f_charlie_delta (length $rows)) true))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_delta_echo) (Implication (Prop delta) (Prop echo)) (STV 1.0 1.0)))) (trace! (BenchLoaded f_delta_echo (length $rows)) true))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_echo_foxtrot) (Implication (Prop echo) (Prop foxtrot)) (STV 1.0 1.0)))) (trace! (BenchLoaded f_echo_foxtrot (length $rows)) true))

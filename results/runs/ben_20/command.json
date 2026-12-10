@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "/home/yared/workspace/qwester/chainer-comparison/.venv/bin/python", "tests/ben_chain.py", "tests/translated/ben/chain_20.json"]

@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "sh", "tests/petta.sh", "roman", "tests/load_roman.metta", "tests/translated/roman/kb_syl.metta", "tests/translated/roman/chain_5.metta", "tests/roman_forward.metta"]

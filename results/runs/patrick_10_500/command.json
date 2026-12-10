@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "sh", "tests/petta.sh", "patrick", "tests/load_patrick.metta", "tests/translated/patrick/kb_500.metta", "tests/translated/patrick/chain_10.metta", "tests/patrick_derive.metta"]

@@ -1,0 +1,6 @@
+!(let $rows (collapse (compileadd kb (: (no_inverse ax-mp) (Implication (And ($phi) (Implication ($phi) ($psi))) ($psi)) (STV 1.0 1.0)))) (BenchLoaded ax-mp (length $rows)))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_alpha) (alpha) (STV 1.0 1.0)))) (BenchLoaded f_alpha (length $rows)))
+!(let $rows (collapse (compileadd kb (: (no_inverse f_alpha_bravo) (Implication (alpha) (bravo)) (STV 1.0 1.0)))) (BenchLoaded f_alpha_bravo (length $rows)))
+!(set-backward-query-metrics true)
+!(BenchAnswers (collapse (query 100 kb (: $proof (bravo) $tv))))
+!(BenchMetrics (backward-query-metrics))

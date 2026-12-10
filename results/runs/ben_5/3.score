@@ -1,0 +1,9 @@
+chain length      5
+expected          10
+emitted           4
+correct           4
+wrong             0
+missed            6
+precision         1.000
+recall            0.400
+longest found     2 hops

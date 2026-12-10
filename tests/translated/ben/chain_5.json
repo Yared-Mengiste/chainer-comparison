@@ -1,0 +1,27 @@
+[
+  {
+    "h": "alpha",
+    "r": "is_a",
+    "t": "bravo"
+  },
+  {
+    "h": "bravo",
+    "r": "is_a",
+    "t": "charlie"
+  },
+  {
+    "h": "charlie",
+    "r": "is_a",
+    "t": "delta"
+  },
+  {
+    "h": "delta",
+    "r": "is_a",
+    "t": "echo"
+  },
+  {
+    "h": "echo",
+    "r": "is_a",
+    "t": "foxtrot"
+  }
+]

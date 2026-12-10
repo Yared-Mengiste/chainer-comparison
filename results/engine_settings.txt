@@ -1,0 +1,12 @@
+370:(= (PLN.Config.MaxSteps) 100)
+373:(= (PLN.Config.TaskQueueSize) 10)
+376:(= (PLN.Config.BeliefQueueSize) 100)
+chainers/roman/pettachainer/metta/runtime/backward/upward.metta:58:!(change-state! forward_seed_share 1)
+chainers/roman/pettachainer/metta/runtime/scheduling.metta:44:(= (bounded-agenda-target-size) 1000)
+chainers/roman/pettachainer/metta/runtime/scheduling.metta:46:!(change-state! bounded_agenda_pruning true)
+tests/roman_forward.metta:6:   (BenchForward (forward-chain 100 kb $seeds)))
+tests/roman_ax_mp.metta:2:!(BenchAnswers (collapse (query 100 kb (: $proof (Prop bravo) $tv))))
+Ben Knowledge (records, max_depth=3, type_count=24, min_type_count=3, seed=0)
+Ben derive (self, s_min=0.5, c_min=0.25, fit_min=0.02, cap=400000, log=None)
+Ben typed relations 30 composition rules 23
+Ben stated strength 0.85 is_a composition evidence multiplier 0.9

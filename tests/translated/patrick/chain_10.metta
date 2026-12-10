@@ -1,0 +1,13 @@
+(= (benchmark-facts) (quote (
+  (Sentence ((Implication (alpha) (bravo)) (stv 1.0 1.0)) ((no_inverse f_alpha_bravo)))
+  (Sentence ((Implication (bravo) (charlie)) (stv 1.0 1.0)) ((no_inverse f_bravo_charlie)))
+  (Sentence ((Implication (charlie) (delta)) (stv 1.0 1.0)) ((no_inverse f_charlie_delta)))
+  (Sentence ((Implication (delta) (echo)) (stv 1.0 1.0)) ((no_inverse f_delta_echo)))
+  (Sentence ((Implication (echo) (foxtrot)) (stv 1.0 1.0)) ((no_inverse f_echo_foxtrot)))
+  (Sentence ((Implication (foxtrot) (golf)) (stv 1.0 1.0)) ((no_inverse f_foxtrot_golf)))
+  (Sentence ((Implication (golf) (hotel)) (stv 1.0 1.0)) ((no_inverse f_golf_hotel)))
+  (Sentence ((Implication (hotel) (india)) (stv 1.0 1.0)) ((no_inverse f_hotel_india)))
+  (Sentence ((Implication (india) (juliett)) (stv 1.0 1.0)) ((no_inverse f_india_juliett)))
+  (Sentence ((Implication (juliett) (kilo)) (stv 1.0 1.0)) ((no_inverse f_juliett_kilo)))
+)))
+!(BenchCount facts (length (benchmark-facts)))

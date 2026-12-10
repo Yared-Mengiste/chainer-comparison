@@ -1,0 +1,1 @@
+!(let $rows (collapse (compileadd kb (: (no_inverse ax-mp) (Implication (And (Prop $phi) (Implication (Prop $phi) (Prop $psi))) (Prop $psi)) (STV 1.0 1.0)))) (trace! (BenchLoaded ax-mp (length $rows)) true))

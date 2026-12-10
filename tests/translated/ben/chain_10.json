@@ -1,0 +1,52 @@
+[
+  {
+    "h": "alpha",
+    "r": "is_a",
+    "t": "bravo"
+  },
+  {
+    "h": "bravo",
+    "r": "is_a",
+    "t": "charlie"
+  },
+  {
+    "h": "charlie",
+    "r": "is_a",
+    "t": "delta"
+  },
+  {
+    "h": "delta",
+    "r": "is_a",
+    "t": "echo"
+  },
+  {
+    "h": "echo",
+    "r": "is_a",
+    "t": "foxtrot"
+  },
+  {
+    "h": "foxtrot",
+    "r": "is_a",
+    "t": "golf"
+  },
+  {
+    "h": "golf",
+    "r": "is_a",
+    "t": "hotel"
+  },
+  {
+    "h": "hotel",
+    "r": "is_a",
+    "t": "india"
+  },
+  {
+    "h": "india",
+    "r": "is_a",
+    "t": "juliett"
+  },
+  {
+    "h": "juliett",
+    "r": "is_a",
+    "t": "kilo"
+  }
+]

@@ -15,9 +15,11 @@ TESTS = ROOT / "tests"
 DATA = ROOT / "data/metamath_axioms.metta"
 
 
-def metta(term):
+def metta(term, scope=None):
     if isinstance(term, list):
-        return "(" + " ".join(map(metta, term)) + ")"
+        return "(" + " ".join(metta(part, scope) for part in term) + ")"
+    if scope is not None and term.startswith("$"):
+        return f"$r{scope}_{term[1:]}"
     return term
 
 
@@ -48,9 +50,11 @@ def native(term, engine):
 def translate(records, engine, group, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = []
-    for colon, tag, formula, tv in records:
+    for index, (colon, tag, formula, tv) in enumerate(records):
         assert colon == ":" and tag[0] == "no_inverse" and tv == ["STV", "1.0", "1.0"]
-        value = metta(native(formula, engine))
+        # Patrick reads a whole list in one equation. Each source assertion
+        # nevertheless has its own variable scope, as in separate compileadd calls.
+        value = metta(native(formula, engine), scope=index if engine == "patrick" else None)
         if engine == "patrick":
             lines.append(f"  (Sentence ({value} (stv {tv[1]} {tv[2]})) ({metta(tag)}))")
         else:
@@ -81,14 +85,11 @@ def inference_inputs(source, records):
         for engine in ("patrick", "roman"):
             translate([by_name[label]], engine, "rules", TESTS / "translated" / engine / f"kb_{label}.metta")
     for size in (1, 5, 10, 20):
-        path = TESTS / f"chain_{size}.metta"
+        path = TESTS / ("ax_mp_facts.metta" if size == 1 else f"chain_{size}.metta")
         with path.open("w") as stream, redirect_stdout(stream):
+            if size == 1:
+                print("!(compileadd kb (: (no_inverse f_alpha) (alpha) (STV 1.0 1.0)))")
             chain_tools.gen(size)
-        if size == 1:
-            mp = TESTS / "ax_mp_facts.metta"
-            mp.write_text("!(compileadd kb (: (no_inverse f_alpha) (alpha) (STV 1.0 1.0)))\n" + path.read_text())
-            path.unlink()
-            path = mp
         facts = list(statements(path.read_text()))
         for engine in ("patrick", "roman"):
             translate(facts, engine, "facts", TESTS / "translated" / engine / path.name)

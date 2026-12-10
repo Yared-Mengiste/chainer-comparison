@@ -1,0 +1,34 @@
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+(BenchLoaded syl 5)
+(BenchLoaded f_alpha_bravo 3)
+(BenchLoaded f_bravo_charlie 3)
+(BenchLoaded f_charlie_delta 3)
+(BenchLoaded f_delta_echo 3)
+(BenchLoaded f_echo_foxtrot 3)
+(BenchLoaded f_foxtrot_golf 3)
+(BenchLoaded f_golf_hotel 3)
+(BenchLoaded f_hotel_india 3)
+(BenchLoaded f_india_juliett 3)
+(BenchLoaded f_juliett_kilo 3)
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+true
+0
+(BenchForward (((And (Implication (Prop alpha) (Prop bravo)) (Implication (Prop bravo) (Prop delta))) (kb MAIN Nil) (proof-ref 29) (STV 1.0 0.9999)) ((And (Implication (Prop alpha) (Prop bravo)) (Implication (Prop bravo) (Prop charlie))) (kb MAIN Nil) (proof-ref 28) (STV 1.0 0.9999)) ((And (Implication (Prop bravo) (Prop charlie)) (Implication (Prop charlie) (Prop echo))) (kb MAIN Nil) (proof-ref 27) (STV 1.0 0.9999)) ((Implication (Prop alpha) (Prop charlie)) (kb MAIN Nil) (proof-ref 26) (CTV (STV 1.0 0.9999) (STV 0.5 0.0)))))
+(BenchMetrics ((query-metric skeleton-nodes-before 0) (query-metric skeleton-nodes-after 0) (query-metric skeleton-rows-before 0) (query-metric skeleton-rows-after 0) (query-metric expansions 0) (query-metric nodes-walked 0) (query-metric rows-created 106) (query-metric rows-deferred 0) (query-metric joins-deferred 0) (query-metric row-computes 100) (query-metric views-stored 28) (query-metric views-without-support 0) (query-metric merged-cache-hits 887) (query-metric merged-cache-misses 113) (query-metric conditioned-evaluations 0) (query-metric rows-unpaid 6) (query-metric conditions-unpaid 0) (query-metric representative-reads 0) (query-metric branch-cache-hits 0) (query-metric branch-cache-misses 1) (query-metric branch-builds 0) (query-metric branch-cache-refreshes 0) (query-metric graph-evaluations 0)))

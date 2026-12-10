@@ -1,0 +1,1 @@
+!(let $rows (collapse (compileadd kb (: (no_inverse syl) (Implication (And (Implication (Prop $phi) (Prop $psi)) (Implication (Prop $psi) (Prop $chi))) (Implication (Prop $phi) (Prop $chi))) (STV 1.0 1.0)))) (trace! (BenchLoaded syl (length $rows)) true))
