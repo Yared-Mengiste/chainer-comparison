@@ -1,0 +1,21 @@
+statements: 500
+outer connective: {'Implication': 457, 'Not': 4, '↔': 38, '∧': 1}
+premises per implication: {1: 264, 2: 145, 3: 45, 4: 3}
+Implication nesting depth: {0: 14, 1: 77, 2: 168, 3: 148, 4: 50, 5: 26, 6: 17}
+symbols used (statements containing them): {'Premises': 486, 'Implication': 486, 'Conclusions': 486, '↔': 216, 'Not': 157, '∧': 110}
+distinct structures (variables renamed): 458
+  idi     present
+  ax-mp   present
+  ax-1    present
+  ax-2    present
+  ax-3    present
+  syl     present
+  id      present
+  a1i     present
+  mpd     present
+  notnot  present
+depth >= 2: 409
+no_inverse tags: 500
+STV 1.0 1.0: 500
+  idi structure: (Implication (Premises ($v0)) (Conclusions ($v0)))
+  id structure: (Implication (Premises ($v0)) (Conclusions ($v0)))
