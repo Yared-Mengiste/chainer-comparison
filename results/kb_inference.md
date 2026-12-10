@@ -29,6 +29,23 @@ Test A asks for `bravo` from `alpha`, `alpha → bravo` and the KB's `ax-mp`. Fo
 | Ben | B | 10 | is_a translation | No | 0.23 | 29,224 | 9 | 1.000 | 0.200 | 2 | 0 | 9 candidates | [raw](runs/ben_10/) |
 | Ben | B | 20 | is_a translation | No | 0.30 | 29,112 | 19 | 1.000 | 0.100 | 2 | 0 | 19 candidates | [raw](runs/ben_20/) |
 
+## Sensitivity to input order and buffer size
+
+All rows use the same translated 10-link chain. The original driver passes rules followed by facts as both the initial tasks and the initial beliefs. The facts-first driver reverses those two groups. The larger-buffer driver passes 600 as the belief limit to the same native deriver, preserving the original order and the default selection and task-queue limits. Each row reports medians from three trials. [Original driver](../tests/patrick_derive.metta) · [Facts-first driver](../tests/patrick_factsfirst.metta) · [Larger-buffer driver](../tests/patrick_belief600.metta)
+
+| KB rules | Initial order | Belief limit | Wall (s) | Peak RSS (KiB) | Selections | Input links in final beliefs | Correct / emitted | Precision | Recall | Longest (hops) | Other forms | Trials |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 500 | Rules first | 100 | 2.26 | 66,728 | 11 | 10 | 0 / 0 | 0.000 | 0.000 | 0 | 30 | [raw](runs/patrick_10_500/) |
+| 500 | Facts first | 100 | 2.36 | 66,708 | 10 | 0 | 0 / 0 | 0.000 | 0.000 | 0 | 56 | [raw](runs/patrick_10_500_factsfirst/) |
+| 500 | Rules first | 600 | 1.94 | 66,664 | 11 | 10 | 0 / 0 | 0.000 | 0.000 | 0 | 31 | [raw](runs/patrick_10_500_belief600/) |
+| 100 | Rules first | 100 | 0.98 | 31,148 | 17 | 10 | 1 / 1 | 1.000 | 0.022 | 2 | 29 | [raw](runs/patrick_10_100/) |
+| 100 | Facts first | 100 | 0.92 | 31,148 | 10 | 0 | 0 / 0 | 0.000 | 0.000 | 0 | 24 | [raw](runs/patrick_10_100_factsfirst/) |
+| 100 | Rules first | 600 | 3.64 | 31,136 | 92 | 10 | 1 / 2 | 0.500 | 0.022 | 2 | 207 | [raw](runs/patrick_10_100_belief600/) |
+
+**The 500-rule results do not support the hypothesis.** Both variants still recovered zero pairs. The original run already retained all ten input links in its final belief buffer. Putting facts first left none of the original links in that buffer at termination. At 100 rules, putting facts first lost the baseline's one correct pair. Raising the buffer retained that pair and added one wrong pair, reducing precision to 0.500 at the same recall. Final-belief counts match the original ground facts and their evidence stamps in each native `BenchResult`. [Trial scores](inference_trials.tsv) · [100-rule larger-buffer pairs](runs/patrick_10_100_belief600/1.pairs)
+
+To reproduce the variants in fresh run directories, use `python tests/run_suite.py sensitivity` and then `python tests/score_runs.py`. The runner requires a new case directory for each measurement.
+
 ## Reading the measurements
 
 - All numeric columns are medians of three independent processes. Wall time covers startup, loading, reasoning and output. The runner pins CPU 0, applies `timeout 300`, sets numerical library thread counts to one and collects Linux peak RSS with `/usr/bin/time -v`. Input generation and scoring occur outside the timer. Roman requests PeTTa's cached library import. Runtime initialization is part of these end-to-end times. [Runner](../tests/measure.py) · [Environment](env.txt) · [Trial-level metrics](inference_trials.tsv)

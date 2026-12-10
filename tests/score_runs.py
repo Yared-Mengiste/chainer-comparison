@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout
 import csv
+from io import StringIO
 import json
 from pathlib import Path
 import re
@@ -106,9 +107,20 @@ def source_shapes(engine, rules, size):
     return {shape(native(s[2], engine), {}) for s in kb + given}
 
 
+def save_score_file(path, content):
+    """Preserve published trials and verify them when rebuilding the TSV."""
+    try:
+        with path.open("x") as out:
+            out.write(content)
+    except FileExistsError:
+        if path.read_text() != content:
+            raise ValueError(f"Saved score file disagrees with raw trial: {path}")
+
+
 def collect():
     for case in sorted(RUNS.iterdir()):
-        match = re.fullmatch(r"(ben|patrick|roman)_(ax-mp|\d+)(?:_(syl|100|500))?", case.name)
+        match = re.fullmatch(r"(ben|patrick|roman)_(ax-mp|\d+)(?:_(syl|100|500)"
+                             r"(?:_(?:factsfirst|belief600))?)?", case.name)
         if not match:
             continue
         engine, test, rules = match.groups()
@@ -121,8 +133,8 @@ def collect():
             base = {"case": case.name, "trial": trial, "exit": status}
             if status:
                 # A failed process has no completed answer set.
-                for extension in ("pairs", "score"):
-                    (case / f"{trial}.{extension}").unlink(missing_ok=True)
+                if any((case / f"{trial}.{ext}").exists() for ext in ("pairs", "score")):
+                    raise ValueError(f"Found a score for failed trial {case}/{trial}")
                 yield base
                 continue
             if size is None:
@@ -135,9 +147,11 @@ def collect():
                 continue
             pairs, work, other = score_trial(engine, raw, size, inputs)
             path = case / f"{trial}.pairs"
-            path.write_text("".join(f"{a} {b}\n" for a, b in sorted(pairs)))
-            with (case / f"{trial}.score").open("w") as score, redirect_stdout(score):
+            save_score_file(path, "".join(f"{a} {b}\n" for a, b in sorted(pairs)))
+            score = StringIO()
+            with redirect_stdout(score):
                 chain_tools.score(size, path)
+            save_score_file(case / f"{trial}.score", score.getvalue())
             names = chain_tools.chain(size)
             yield dict(base, **chain_tools.score_pairs(size, pairs), **work,
                        other=other, end=int((names[0], names[-1]) in pairs))

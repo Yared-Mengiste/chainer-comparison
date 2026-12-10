@@ -1,4 +1,4 @@
-"""Usage: python tests/measure.py CASE COMMAND [ARGS ...], from the repo root."""
+"""Usage: python tests/measure.py NEW_CASE COMMAND [ARGS ...], from the repo root."""
 
 import json
 import os
@@ -15,7 +15,7 @@ REPEATS = 3
 
 def measure(case, command):
     dest = RUNS / case
-    dest.mkdir(parents=True, exist_ok=True)
+    dest.mkdir(parents=True)
     env = dict(os.environ, LC_ALL="C.UTF-8", PYTHONHASHSEED="0", OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                PETTA_LOAD_CACHE=str(Path(".runtime/load-cache").resolve()))

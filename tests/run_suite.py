@@ -58,11 +58,22 @@ def inference():
                         petta(engine, translated / f"kb_{rules}.metta", translated / f"chain_{size}.metta", query))
 
 
+def sensitivity():
+    translated = Path("tests/translated/patrick")
+    for rules in (500, 100):
+        for variant in ("factsfirst", "belief600"):
+            measure(f"patrick_10_{rules}_{variant}",
+                    petta("patrick", translated / f"kb_{rules}.metta", translated / "chain_10.metta",
+                          f"tests/patrick_{variant}.metta"))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["raw", "translated", "inference"])
+    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity"])
     stage = parser.parse_args().stage
     if stage == "inference":
         inference()
+    elif stage == "sensitivity":
+        sensitivity()
     else:
         loads(translated=stage == "translated")
