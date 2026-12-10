@@ -1,0 +1,8 @@
+/AGENT.md
+/PLAN_tomorrow.md
+/PLAN_tommorow.md
+
+__pycache__/
+*.py[cod]
+/.venv/
+/.runtime/

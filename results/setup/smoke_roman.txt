@@ -1,0 +1,1 @@
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/patrick/src/main.pl:123: user:main '/home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/core/logic_config.metta'/0: Type mismatch: got 'PLN' but expected 'LogicName' (while loading MeTTa file)

@@ -1,0 +1,12 @@
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: /home/yared/workspace/qwester/chainer-comparison/chainers/roman/pettachainer/metta/prolog/runtime_helpers.pl:6:
+Warning:    Local definition of user:(/)/3 overrides weak import from yall
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: a constructor declared after set-compound-settling was compiled changes a type it matched on; recompiling set-compound-settling
+Warning: sk-merge-facts is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+is (), should (). ✅ 
+is (true), should (true). ✅ 
+true
+true
+true

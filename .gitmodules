@@ -1,0 +1,9 @@
+[submodule "patrick"]
+	path = chainers/patrick
+	url = https://github.com/trueagi-io/PeTTa.git
+[submodule "roman"]
+	path = chainers/roman
+	url = https://github.com/rTreutlein/PeTTaChainer.git
+[submodule "roman-petta"]
+	path = chainers/roman-petta
+	url = https://github.com/rTreutlein/PeTTa.git
