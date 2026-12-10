@@ -9,6 +9,8 @@
 
 From a fresh checkout run `git submodule update --init`. The original direct clones failed DNS lookup. The shallow checkouts used here came from GitHub's HTTPS Git upload-pack service and passed `git fsck --connectivity-only`. The superproject records their exact Git objects.
 
+All three checkout revisions match the superproject pins. This workspace mounted the parent `.git/config` read-only, which blocked local URL registration by `git submodule init`. [Git diagnostic](../results/setup/submodule_init.txt)
+
 The MeTTa runs use the public MeTTa entry points through each host's `run.sh`. Install SWI-Prolog with Janus support (the run used 11.0.2) and Python. For Ben, use a Python environment with NumPy (the run used Python 3.12.13 and NumPy 2.5.4). The supplied notebook is reference material. [Machine and version output](../results/env.txt)
 
 On this Ubuntu host, the SWI-Prolog stable PPA's `swi-prolog-nox_11.0.2-2-g88f07ec2e-resoluteppa2_amd64.deb` and Ubuntu's `libossp-uuid16_1.6.6-1_amd64.deb` were unpacked into `.runtime/` with `dpkg-deb -x`. The launcher also works with `swipl` on PATH. [SWI packages](https://ppa.launchpadcontent.net/swi-prolog/stable/ubuntu/pool/main/s/swi-prolog/)
