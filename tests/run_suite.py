@@ -92,6 +92,29 @@ def fork_forward(*, seeded=False):
             fork_case(f"roman-fork_{size}_{rules}_{suffix}", kb, f"tests/chain_{size}.metta", driver)
 
 
+def fork_agenda_hosts():
+    for host in ("roman-fork", "roman-fork-mainline"):
+        for form in ("biid", "biid-ground"):
+            measure(f"{host}_agenda_key_{form}",
+                    ["sh", "tests/petta.sh", host, f"tests/probes/roman-fork-agenda-{form}.metta"])
+
+
+def fork_mainline_full():
+    for driver in ("forward", "forward-seeded"):
+        measure(f"roman-fork-mainline_agenda_key_500_{driver}", ["sh", "tests/petta.sh", "roman-fork-mainline"],
+                metta_files=("tests/probes/roman-fork-mainline-import.metta", "data/metamath_axioms.metta",
+                             "tests/chain_5.metta", f"tests/roman-fork-{driver}.metta"))
+
+
+def fork_agenda_error():
+    fork_agenda_hosts()
+    fork_mainline_full()
+    for rules, driver in ((500, "forward"), (100, "forward-seeded"), (500, "forward-seeded")):
+        kb = "data/metamath_axioms.metta" if rules == 500 else "tests/kb_100.metta"
+        fork_case(f"roman-fork_agenda_key_{rules}_{driver}", kb, "tests/chain_5.metta",
+                  "tests/probes/roman-fork-agenda-trace.metta", f"tests/roman-fork-{driver}.metta")
+
+
 def backward_endpoint():
     translated = Path("tests/translated/roman")
     for rules in ("syl", 100):
@@ -143,7 +166,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
                                           "fork-smoke", "fork-load", "fork-inference", "fork-seeded",
-                                          "backward-endpoint"])
+                                          "fork-agenda-error", "backward-endpoint"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -159,6 +182,8 @@ if __name__ == "__main__":
         fork_forward()
     elif stage == "fork-seeded":
         fork_forward(seeded=True)
+    elif stage == "fork-agenda-error":
+        fork_agenda_error()
     elif stage == "backward-endpoint":
         backward_endpoint()
     elif stage == "inference":

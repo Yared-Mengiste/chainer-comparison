@@ -1,0 +1,11 @@
+Warning: foreach-flat is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: PointMass is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: materialize-proof is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: goal-by-id is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: aggregate-by-id is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: schedule-aggregate-heap is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: advance-frontier-waiter-heap is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: chainer is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+true
+(: (kb MAIN Nil) (no_inverse biid) (↔ (alpha) (alpha)) (STV 1.0 1.0))
+(BenchCall true)

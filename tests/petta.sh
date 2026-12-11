@@ -11,13 +11,16 @@ fi
 case "$1" in
     patrick) host=patrick ;;
     roman) host=roman-petta ;;
-    roman-fork)
+    roman-fork|roman-fork-mainline)
         # The host accepts one entry file. Use the fork's documented working directory.
-        [ "$#" -eq 2 ] || { echo "roman-fork takes one .metta file" >&2; exit 2; }
+        [ "$#" -eq 2 ] || { echo "$1 takes one .metta file" >&2; exit 2; }
+        host=roman-fork-petta
+        # The Patrick submodule also pins the mainline PeTTa host.
+        if [ "$1" = roman-fork-mainline ]; then host=patrick; fi
         input=$(realpath "$2")
         cd "$root/chainers/roman-fork/pettachainer/metta"
-        exec sh "$root/chainers/roman-fork-petta/run.sh" "$input" -s ;;
-    *) echo "usage: sh tests/petta.sh {patrick|roman|roman-fork} FILE.metta ..." >&2; exit 2 ;;
+        exec sh "$root/chainers/$host/run.sh" "$input" -s ;;
+    *) echo "usage: sh tests/petta.sh {patrick|roman|roman-fork|roman-fork-mainline} FILE.metta ..." >&2; exit 2 ;;
 esac
 shift
 exec sh "$root/chainers/$host/run.sh" "$@" -s

@@ -1,0 +1,5 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+true
+(: (kb MAIN Nil) (no_inverse biid) (↔ (alpha) (alpha)) (STV 1.0 1.0))
+(BenchCall true)
