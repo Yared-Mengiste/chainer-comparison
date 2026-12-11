@@ -137,7 +137,7 @@ def save_score_file(path, content):
 def collect():
     for case in sorted(RUNS.iterdir()):
         match = re.fullmatch(r"(ben|patrick|roman|roman-fork)_(ax-mp|\d+)(?:_(syl|100|500)"
-                             r"(?:_(?:factsfirst|belief600|agenda))?)?", case.name)
+                             r"(?:_(?:factsfirst|belief600|agenda|seeded))?)?", case.name)
         if not match:
             continue
         engine, test, rules = match.groups()
@@ -148,6 +148,12 @@ def collect():
             timing = (case / f"{trial}.time").read_text()
             status = int(re.search(r"Exit status: (\d+)", timing)[1])
             base = {"case": case.name, "trial": trial, "exit": status}
+            if case.name.endswith("_seeded") and (not status or list(forms(raw, "BenchSeed"))):
+                seed = only(raw, "BenchSeed")[1]
+                expected_seed = [["alpha"], ["kb", "MAIN", "Nil"], ["no_inverse", "f_alpha"],
+                                 ["STV", "1.0", "1.0"]]
+                if seed != expected_seed or seed not in only(raw, "BenchBefore")[1]:
+                    raise ValueError(f"Expected the asserted alpha seed in {case}/{trial}")
             if engine == "roman-fork" and size and (not status or list(forms(raw, "BenchMetrics"))):
                 if only(raw, "BenchCounterStarted")[1] != "true":
                     raise ValueError(f"Missing forward work counter in {case}/{trial}")

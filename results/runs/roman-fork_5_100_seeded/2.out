@@ -1,0 +1,7 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+(BenchCounterStarted true)
+(BenchBefore (((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0))))
+(BenchSeed ((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0)))
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/roman-fork-petta/src/main.pl:21: user:main atom_concat/3: Arguments are not sufficiently instantiated
+(BenchMetrics ((query-metric agenda-steps 1)))

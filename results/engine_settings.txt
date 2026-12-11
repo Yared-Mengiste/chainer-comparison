@@ -13,6 +13,8 @@ Ben stated strength 0.85 is_a composition evidence multiplier 0.9
 
 Roman (May 2026 version, original KB), unchanged default agenda
 tests/roman-fork-forward.metta:6:!(BenchCall (forward-chain 100 kb))
+tests/roman-fork-forward-seeded.metta asserts (alpha), selects it with forward-select-fact,
+and calls (forward-chain-from-facts 100 kb ($seed)) once. Both drivers use the original links.
 tests/roman-fork-ax-mp.metta:1:!(BenchAnswers (collapse (query 100 kb (: $proof (bravo) $tv))))
 94:(= (forward-build-agenda $kb)
 170:(= (forward-loop $steps $kb $agenda)
