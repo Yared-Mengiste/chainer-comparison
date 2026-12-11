@@ -1,0 +1,13 @@
+$ git -C chainers/roman-fork rev-parse HEAD
+b1678e97c4498b376b91e8cce215f5ab0398ddef
+
+$ git -C chainers/roman-fork-petta rev-parse HEAD origin/main
+8c143dc727ac8b33e685af1866b697ff3265412e
+ee5cacb6a6ecdd554a1c773aaf47e9a0f8a5af0f
+
+$ git -C chainers/patrick remote get-url origin
+https://github.com/trueagi-io/PeTTa.git
+
+$ git -C chainers/patrick rev-parse HEAD
+ee5cacb6a6ecdd554a1c773aaf47e9a0f8a5af0f
+

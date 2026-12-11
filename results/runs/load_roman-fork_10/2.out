@@ -1,0 +1,19 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+true
+(rules (((: (kb MAIN Nil) $_949736 $_949742 $_949748) (CPU MpFormula ((STV 1.0 1.0) $_949748) $_949820)) |- (: (kb $_949856 $_949862) ((no_inverse idi) $_949736) ($_949742) $_949820)))
+(rules ((($_953514 (kb MAIN Nil) $_953544 $_953550) ($_953562 (kb MAIN Nil) $_953592 $_953598) (CPU AndFormula ($_953550 $_953598) $_953640) (CPU MpFormula ((STV 1.0 1.0) $_953640) $_953712)) |- (: (kb $_953748 $_953754) ((no_inverse a1ii) (rule-proof conjunction $_953544 $_953592)) ($_953514) $_953712)))
+(rules ((($_959722 (kb MAIN Nil) $_959752 $_959758) (($_959776) (kb 0 ($_959776 $_959722)) $_959818 $_959824) (CPU AndFormula ($_959758 $_959824) $_959866) (CPU MpFormula ((STV 1.0 1.0) $_959866) $_959938)) |- (: (kb $_959974 $_959980) ((no_inverse ax-mp) (rule-proof conjunction $_959752 $_959818)) ($_959776) $_959938)))
+(: (kb 0 ($_959614 $_959620)) (ctx proof 0) $_959620 (STV 1.0 1.0))
+(rules (((: (kb MAIN Nil) $_963698 $_963704 $_963710) (CPU MpFormula ((STV 1.0 1.0) $_963710) $_963782)) |- (: (kb $_963818 $_963824) ((no_inverse ax-1) $_963698) (Implication (Premises ($_963890)) (Conclusions ($_963704))) $_963782)))
+(rules (((: (kb 1 ($_969746 $_969752 $_969758)) $_969764 (Implication (Premises ($_969752)) (Conclusions ($_969746))) $_969830) (CPU MpFormula ((STV 1.0 1.0) $_969830) $_969902)) |- (: (kb $_969938 $_969944) ((no_inverse ax-2) $_969764) (Implication (Premises (Implication (Premises ($_969758)) (Conclusions ($_969752)))) (Conclusions (Implication (Premises ($_969758)) (Conclusions ($_969746))))) $_969902)))
+(: (kb 1 ($_969602 $_969608 $_969614)) (ctx proof 1) $_969614 (STV 1.0 1.0))
+(rules (((: (kb 2 ($_974838 $_974844)) $_974850 (Not ($_974838)) $_974880) (CPU MpFormula ((STV 1.0 1.0) $_974880) $_974952)) |- (: (kb $_974988 $_974994) ((no_inverse ax-3) $_974850) (Implication (Premises ($_974838)) (Conclusions ($_974844))) $_974952)))
+(: (kb 2 ($_974694 $_974700)) (ctx proof 2) ($_974700) (STV 1.0 1.0))
+(rules (((: (kb MAIN Nil) $_981274 $_981280 $_981286) (: (kb MAIN Nil) $_981328 $_981334 $_981340) (CPU AndFormula ($_981286 $_981340) $_981382) (: (kb 3 ($_981424 $_981334 $_981280)) $_981442 (Implication (Premises ($_981334)) (Conclusions ($_981424))) $_981508) (CPU AndFormula ($_981382 $_981508) $_981550) (CPU MpFormula ((STV 1.0 1.0) $_981550) $_981622)) |- (: (kb $_981658 $_981664) ((no_inverse mp2) (rule-proof conjunction $_981274 $_981328 $_981442)) ($_981424) $_981622)))
+(: (kb 3 ($_981130 $_981136 $_981142)) (ctx proof 3) $_981142 (STV 1.0 1.0))
+(rules (((: (kb MAIN Nil) $_988342 $_988348 $_988354) (: (kb 4 ($_988396 $_988348)) $_988408 ($_988396) $_988426) (CPU AndFormula ($_988354 $_988426) $_988468) (: (kb 5 ($_988510 $_988396)) $_988522 ($_988510) $_988540) (CPU AndFormula ($_988468 $_988540) $_988582) (CPU MpFormula ((STV 1.0 1.0) $_988582) $_988654)) |- (: (kb $_988690 $_988696) ((no_inverse mp2b) (rule-proof conjunction $_988342 $_988408 $_988522)) ($_988510) $_988654)))
+(: (kb 4 ($_988204 $_988210)) (ctx proof 4) $_988210 (STV 1.0 1.0))
+(: (kb 5 ($_988090 $_988096)) (ctx proof 5) $_988096 (STV 1.0 1.0))
+(rules (((: (kb MAIN Nil) $_992420 $_992426 $_992432) (CPU MpFormula ((STV 1.0 1.0) $_992432) $_992504)) |- (: (kb $_992540 $_992546) ((no_inverse a1i) $_992420) (Implication (Premises ($_992612)) (Conclusions ($_992426))) $_992504)))
+(rules (((: (kb MAIN Nil) $_996720 $_996726 $_996732) (CPU MpFormula ((STV 1.0 1.0) $_996732) $_996804)) |- (: (kb $_996840 $_996846) ((no_inverse 2a1i) $_996720) (Implication (Premises ($_996912)) (Conclusions (Implication (Premises ($_996960)) (Conclusions ($_996726))))) $_996804)))

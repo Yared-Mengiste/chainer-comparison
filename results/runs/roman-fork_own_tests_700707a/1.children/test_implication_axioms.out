@@ -1,0 +1,3 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_165882])]/3
+is (), should ((: (rule-proof (no_inverse mpcom) (rule-proof conjunction (rule-proof (no_inverse pm2.18) (ctx proof 172)) (ctx proof 44))) (Implication (Premises (2a1Psi)) (Conclusions (Implication (Premises (2a1Chi)) (Conclusions (2a1Phi))))) (STV 1.0 0.81))). ❌ 

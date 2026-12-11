@@ -13,15 +13,26 @@ RUNS = Path("results/runs")
 REPEATS = 3
 
 
-def measure(case, command):
+def measure(case, command, *, metta_files=()):
     dest = RUNS / case
     dest.mkdir(parents=True)
+    if metta_files:
+        # The fork's pinned CLI accepts a single file. Assemble it outside the timer.
+        entry = dest / "input.metta"
+        with entry.open("xb") as stream:
+            for path in metta_files:
+                source = Path(path).read_bytes()
+                stream.write(source)
+                if not source.endswith(b"\n"):
+                    stream.write(b"\n")
+        command = [*command, str(entry)]
     env = dict(os.environ, LC_ALL="C.UTF-8", PYTHONHASHSEED="0", OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                PETTA_LOAD_CACHE=str(Path(".runtime/load-cache").resolve()))
     args = ["taskset", "-c", "0", "timeout", "300", *command]
     (dest / "command.json").write_text(json.dumps(args) + "\n")
     for trial in range(1, REPEATS + 1):
+        env["BENCH_TRIAL_PREFIX"] = str((dest / str(trial)).resolve())
         with (dest / f"{trial}.out").open("wb") as output:
             run = subprocess.run(["/usr/bin/time", "-v", "-o", dest / f"{trial}.time", *args],
                                  stdin=subprocess.DEVNULL, stdout=output,

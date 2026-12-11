@@ -1,0 +1,21 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+(BenchCounterStarted true)
+(BenchBefore (((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0))))
+(BenchSeed ((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0)))
+true
+(rules (((($_249920) (kb 0 ($_249920 $_249956)) $_249962 $_249968) (($_249986) (kb 1 ($_249986 $_249920)) $_250028 $_250034) (CPU AndFormula ($_249968 $_250034) $_250076) (CPU MpFormula ((STV 1.0 1.0) $_250076) $_250148)) |- (: (kb $_250184 $_250190) ((no_inverse syl) (rule-proof conjunction $_249962 $_250028)) (Implication (Premises ($_249956)) (Conclusions ($_249986))) $_250148)))
+(: (kb 0 ($_249806 $_249812)) (ctx proof 0) $_249812 (STV 1.0 1.0))
+(: (kb 1 ($_249692 $_249698)) (ctx proof 1) $_249698 (STV 1.0 1.0))
+(rules (((: (kb $_250370 $_250376) $_250382 (alpha) $_250400) (CPU MpFormula ((STV 1.0 1.0) $_250400) $_250472)) |- (: (kb $_250370 $_250376) ((no_inverse f_alpha_bravo) $_250382) (bravo) $_250472)))
+(rules (((: (kb $_250622 $_250628) $_250634 (bravo) $_250652) (CPU MpFormula ((STV 1.0 1.0) $_250652) $_250724)) |- (: (kb $_250622 $_250628) ((no_inverse f_bravo_charlie) $_250634) (charlie) $_250724)))
+(rules (((: (kb $_250874 $_250880) $_250886 (charlie) $_250904) (CPU MpFormula ((STV 1.0 1.0) $_250904) $_250976)) |- (: (kb $_250874 $_250880) ((no_inverse f_charlie_delta) $_250886) (delta) $_250976)))
+(rules (((: (kb $_251126 $_251132) $_251138 (delta) $_251156) (CPU MpFormula ((STV 1.0 1.0) $_251156) $_251228)) |- (: (kb $_251126 $_251132) ((no_inverse f_delta_echo) $_251138) (echo) $_251228)))
+(rules (((: (kb $_251378 $_251384) $_251390 (echo) $_251408) (CPU MpFormula ((STV 1.0 1.0) $_251408) $_251480)) |- (: (kb $_251378 $_251384) ((no_inverse f_echo_foxtrot) $_251390) (foxtrot) $_251480)))
+(: (kb MAIN Nil) (no_inverse f_alpha) (alpha) (STV 1.0 1.0))
+true
+true
+true
+(BenchCall true)
+(BenchForward (((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0)) ((bravo) (kb MAIN Nil) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)) (STV 1.0 0.9)) ((charlie) (kb MAIN Nil) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha))) (STV 1.0 0.81)) ((delta) (kb MAIN Nil) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)))) (STV 1.0 0.7290000000000001)) ((echo) (kb MAIN Nil) ((no_inverse f_delta_echo) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha))))) (STV 1.0 0.6561000000000001)) ((foxtrot) (kb MAIN Nil) ((no_inverse f_echo_foxtrot) ((no_inverse f_delta_echo) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)))))) (STV 1.0 0.5904900000000002))))
+(BenchMetrics ((query-metric agenda-steps 6)))

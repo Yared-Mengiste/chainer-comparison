@@ -7,3 +7,9 @@
 [submodule "roman-petta"]
 	path = chainers/roman-petta
 	url = https://github.com/rTreutlein/PeTTa.git
+[submodule "roman-fork"]
+	path = chainers/roman-fork
+	url = https://github.com/123nol/petta_chainer
+[submodule "roman-fork-petta"]
+	path = chainers/roman-fork-petta
+	url = https://github.com/patham9/PeTTa

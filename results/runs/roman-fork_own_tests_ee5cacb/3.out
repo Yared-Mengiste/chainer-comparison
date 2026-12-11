@@ -1,0 +1,37 @@
+[INFO] Found 10 test file(s) in /home/yared/workspace/qwester/chainer-comparison/chainers/roman-fork/pettachainer/metta/metamath/tests.
+[INFO] Starting test run...
+
+----------------------------------------
+Executing: test_modus_tollens_then_ponens.metta...
+❌ FAIL test_modus_tollens_then_ponens.metta (20.47s)
+
+Executing: test_disjunctive_syllogism_chain.metta...
+❌ FAIL test_disjunctive_syllogism_chain.metta (18.54s)
+
+Executing: test_implication_axioms.metta...
+❌ FAIL test_implication_axioms.metta (20.52s)
+
+Executing: test_rules.metta...
+❌ FAIL test_rules.metta (19.65s)
+
+Executing: test_basic_axioms.metta...
+❌ FAIL test_basic_axioms.metta (20.10s)
+
+Executing: test_or_introduction.metta...
+❌ FAIL test_or_introduction.metta (13.87s)
+
+Executing: test_and_elim_ponens_chain.metta...
+❌ FAIL test_and_elim_ponens_chain.metta (20.05s)
+
+Executing: test_branching_derivation.metta...
+❌ FAIL test_branching_derivation.metta (20.43s)
+
+Executing: test_two_step_implication_chain.metta...
+❌ FAIL test_two_step_implication_chain.metta (14.80s)
+
+Executing: test_multiple_step.metta...
+❌ FAIL test_multiple_step.metta (20.18s)
+
+----------------------------------------
+Total Time: 188.61 seconds
+[FAILURE] 10 proofs failed out of 10.

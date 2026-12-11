@@ -1,0 +1,18 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+(BenchCounterStarted true)
+(BenchBefore (((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0))))
+(BenchSeed ((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0)))
+true
+(rules (((: (kb $_695646 $_695652) $_695658 (alpha) $_695676) (CPU MpFormula ((STV 1.0 1.0) $_695676) $_695748)) |- (: (kb $_695646 $_695652) ((no_inverse f_alpha_bravo) $_695658) (bravo) $_695748)))
+(rules (((: (kb $_698960 $_698966) $_698972 (bravo) $_698990) (CPU MpFormula ((STV 1.0 1.0) $_698990) $_699062)) |- (: (kb $_698960 $_698966) ((no_inverse f_bravo_charlie) $_698972) (charlie) $_699062)))
+(rules (((: (kb $_702274 $_702280) $_702286 (charlie) $_702304) (CPU MpFormula ((STV 1.0 1.0) $_702304) $_702376)) |- (: (kb $_702274 $_702280) ((no_inverse f_charlie_delta) $_702286) (delta) $_702376)))
+(rules (((: (kb $_705588 $_705594) $_705600 (delta) $_705618) (CPU MpFormula ((STV 1.0 1.0) $_705618) $_705690)) |- (: (kb $_705588 $_705594) ((no_inverse f_delta_echo) $_705600) (echo) $_705690)))
+(rules (((: (kb $_708902 $_708908) $_708914 (echo) $_708932) (CPU MpFormula ((STV 1.0 1.0) $_708932) $_709004)) |- (: (kb $_708902 $_708908) ((no_inverse f_echo_foxtrot) $_708914) (foxtrot) $_709004)))
+(: (kb MAIN Nil) (no_inverse f_alpha) (alpha) (STV 1.0 1.0))
+true
+true
+true
+(BenchCall true)
+(BenchForward (((alpha) (kb MAIN Nil) (no_inverse f_alpha) (STV 1.0 1.0)) ((bravo) (kb MAIN Nil) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)) (STV 1.0 0.9)) ((charlie) (kb MAIN Nil) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha))) (STV 1.0 0.81)) ((delta) (kb MAIN Nil) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)))) (STV 1.0 0.7290000000000001)) ((echo) (kb MAIN Nil) ((no_inverse f_delta_echo) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha))))) (STV 1.0 0.6561000000000001)) ((foxtrot) (kb MAIN Nil) ((no_inverse f_echo_foxtrot) ((no_inverse f_delta_echo) ((no_inverse f_charlie_delta) ((no_inverse f_bravo_charlie) ((no_inverse f_alpha_bravo) (no_inverse f_alpha)))))) (STV 1.0 0.5904900000000002))))
+(BenchMetrics ((query-metric agenda-steps 6)))

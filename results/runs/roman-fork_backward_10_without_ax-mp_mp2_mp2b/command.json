@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "sh", "tests/petta.sh", "roman-fork", "results/runs/roman-fork_backward_10_without_ax-mp_mp2_mp2b/input.metta"]

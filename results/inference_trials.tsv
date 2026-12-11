@@ -71,3 +71,60 @@ roman_5_syl	3	0	10	4	4	0	6	1.0	0.4	2	0	38	34	12
 roman_ax-mp	1	0	1	1	1	0	0	1	1		1	100	42		1
 roman_ax-mp	2	0	1	1	1	0	0	1	1		1	100	42		1
 roman_ax-mp	3	0	1	1	1	0	0	1	1		1	100	42		1
+roman-fork_10_100_agenda	1	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_10_100_agenda	2	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_10_100_agenda	3	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_10_500_agenda	1	2										0			
+roman-fork_10_500_agenda	2	2										0			
+roman-fork_10_500_agenda	3	2										0			
+roman-fork_10_syl_agenda	1	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_10_syl_agenda	2	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_10_syl_agenda	3	0	45	0	0	0	45	0.0	0.0	0	0	0		0	
+roman-fork_20_100_agenda	1	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_20_100_agenda	2	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_20_100_agenda	3	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_20_500_agenda	1	2										0			
+roman-fork_20_500_agenda	2	2										0			
+roman-fork_20_500_agenda	3	2										0			
+roman-fork_20_syl_agenda	1	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_20_syl_agenda	2	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_20_syl_agenda	3	0	190	0	0	0	190	0.0	0.0	0	0	0		0	
+roman-fork_5_100_agenda	1	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_5_100_agenda	2	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_5_100_agenda	3	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_5_500_agenda	1	2										0			
+roman-fork_5_500_agenda	2	2										0			
+roman-fork_5_500_agenda	3	2										0			
+roman-fork_5_syl_agenda	1	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_5_syl_agenda	2	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_5_syl_agenda	3	0	10	0	0	0	10	0.0	0.0	0	0	0		0	
+roman-fork_ax-mp	1	0	1	1	1	0	0	1	1		1	4			0
+roman-fork_ax-mp	2	0	1	1	1	0	0	1	1		1	4			0
+roman-fork_ax-mp	3	0	1	1	1	0	0	1	1		1	4			0
+roman-fork_10_100_seeded	1	2										1			
+roman-fork_10_100_seeded	2	2										1			
+roman-fork_10_100_seeded	3	2										1			
+roman-fork_10_500_seeded	1	2										1			
+roman-fork_10_500_seeded	2	2										1			
+roman-fork_10_500_seeded	3	2										1			
+roman-fork_10_syl_seeded	1	0	45	0	0	0	45	0.0	0.0	0	0	11		10	
+roman-fork_10_syl_seeded	2	0	45	0	0	0	45	0.0	0.0	0	0	11		10	
+roman-fork_10_syl_seeded	3	0	45	0	0	0	45	0.0	0.0	0	0	11		10	
+roman-fork_20_100_seeded	1	2										1			
+roman-fork_20_100_seeded	2	2										1			
+roman-fork_20_100_seeded	3	2										1			
+roman-fork_20_500_seeded	1	2										1			
+roman-fork_20_500_seeded	2	2										1			
+roman-fork_20_500_seeded	3	2										1			
+roman-fork_20_syl_seeded	1	0	190	0	0	0	190	0.0	0.0	0	0	21		20	
+roman-fork_20_syl_seeded	2	0	190	0	0	0	190	0.0	0.0	0	0	21		20	
+roman-fork_20_syl_seeded	3	0	190	0	0	0	190	0.0	0.0	0	0	21		20	
+roman-fork_5_100_seeded	1	2										1			
+roman-fork_5_100_seeded	2	2										1			
+roman-fork_5_100_seeded	3	2										1			
+roman-fork_5_500_seeded	1	2										1			
+roman-fork_5_500_seeded	2	2										1			
+roman-fork_5_500_seeded	3	2										1			
+roman-fork_5_syl_seeded	1	0	10	0	0	0	10	0.0	0.0	0	0	6		5	
+roman-fork_5_syl_seeded	2	0	10	0	0	0	10	0.0	0.0	0	0	6		5	
+roman-fork_5_syl_seeded	3	0	10	0	0	0	10	0.0	0.0	0	0	6		5	

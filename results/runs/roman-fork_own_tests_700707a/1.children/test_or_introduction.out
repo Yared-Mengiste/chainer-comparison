@@ -1,0 +1,3 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_166806])]/3
+is (), should ((: (rule-proof rule-proof Orintroduction fact-P) (Or (PropP) (PropQ)) (STV 1.0 1.0))). ❌ 

@@ -1,0 +1,82 @@
+$ git -C chainers/roman-fork remote get-url origin
+https://github.com/123nol/petta_chainer
+
+$ git -C chainers/roman-fork rev-parse HEAD origin/HEAD
+b1678e97c4498b376b91e8cce215f5ab0398ddef
+b1678e97c4498b376b91e8cce215f5ab0398ddef
+
+$ git -C chainers/roman-fork log -1 '--format=%H %cI %s'
+b1678e97c4498b376b91e8cce215f5ab0398ddef 2026-06-09T10:52:58+03:00 Merge pull request #8 from Tsion-Teklay/main
+
+$ git -C chainers/roman-fork-petta remote get-url origin
+https://github.com/patham9/PeTTa
+
+$ git -C chainers/roman-fork-petta rev-parse HEAD origin/HEAD
+ee5cacb6a6ecdd554a1c773aaf47e9a0f8a5af0f
+ee5cacb6a6ecdd554a1c773aaf47e9a0f8a5af0f
+
+$ git -C chainers/roman-fork-petta log -1 '--format=%H %cI %s'
+ee5cacb6a6ecdd554a1c773aaf47e9a0f8a5af0f 2026-10-28T11:31:20+01:00 Merge pull request #268 from NatnaelTigistu/fix/py-call-callable-objects
+
+$ sha256sum data/metamath_axioms.metta chainers/roman-fork/pettachainer/metta/metamath/axioms/metamath_axioms.metta
+4cb774a96ad13cae59c9926d501e67071bfc50981a1d4d267fdcda15c459c106  data/metamath_axioms.metta
+4cb774a96ad13cae59c9926d501e67071bfc50981a1d4d267fdcda15c459c106  chainers/roman-fork/pettachainer/metta/metamath/axioms/metamath_axioms.metta
+
+$ git -C chainers/roman-fork rev-parse 14ee7cd
+14ee7cdf7f4f1404b393266867d061f063efec74
+
+$ git -C chainers/roman-fork diff --stat 14ee7cd HEAD -- . ':(exclude)pettachainer/metta/metamath' ':(exclude)pettachainer/metta/tests'
+ pettachainer/metta/mining.metta        | 2 +-
+ pettachainer/metta/petta_chainer.metta | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+$ git -C chainers/roman-fork diff 14ee7cd HEAD -- . ':(exclude)pettachainer/metta/metamath' ':(exclude)pettachainer/metta/tests'
+diff --git a/pettachainer/metta/mining.metta b/pettachainer/metta/mining.metta
+index f229d1a..9146689 100644
+--- a/pettachainer/metta/mining.metta
++++ b/pettachainer/metta/mining.metta
+@@ -1,6 +1,6 @@
+ !(import! &self (library lib_import))
+ 
+-!(use-module! assoc)
++;!(use-module! assoc)
+ 
+ !(import_prolog_function (superpose (empty_assoc put_assoc get_assoc)))
+ 
+diff --git a/pettachainer/metta/petta_chainer.metta b/pettachainer/metta/petta_chainer.metta
+index c7ef204..f58b9c7 100644
+--- a/pettachainer/metta/petta_chainer.metta
++++ b/pettachainer/metta/petta_chainer.metta
+@@ -1,7 +1,7 @@
+ !(import! &self compile)
+ !(import! &self mining)
+ 
+-!(use-module! heaps)
++; !(use-module! heaps)
+ 
+ !(import_prolog_function (superpose (empty_heap add_to_heap get_from_heap heap_size)))
+ !(assertzPredicate (Predicate (arity empty_heap 1)))
+
+GitHub HTTP redirect (status, Location and effective URL from curl -LsS -D - -o /dev/null):
+https://github.com/patham9/PeTTa
+HTTP/2 301
+location: https://github.com/trueagi-io/PeTTa
+effective_url = https://github.com/trueagi-io/PeTTa
+
+Host selection after smoke testing the remote HEAD. Last first-parent commit before the fork HEAD and exploratory checkout:
+$ git -C chainers/roman-fork-petta rev-list --first-parent -1 --before=2026-06-09T10:52:58+03:00 origin/HEAD
+700707a68053640846dc5e36e38d54a6b5503869
+
+$ git -C chainers/roman-fork-petta log -1 '--format=%H %cI %s'
+700707a68053640846dc5e36e38d54a6b5503869 2026-06-05T00:31:24+02:00 Merge pull request #179 from ngeiswei/uniq-alpha
+
+Benchmark host selected for the fork's cross-file forward references:
+$ git -C chainers/roman-fork-petta log -1 '--format=%H %cI %s'
+8c143dc727ac8b33e685af1866b697ff3265412e 2026-07-22T22:21:19+10:00 Recompile definitions on late function registration for order-independent imports
+
+$ git -C chainers/roman-fork-petta branch -r --contains HEAD
+  origin/import-overhaul
+
+$ git -C chainers/roman-fork show -s '--format=%H %cI %s' 14ee7cd
+14ee7cdf7f4f1404b393266867d061f063efec74 2026-05-26T11:16:51+03:00 Add configurable logic forms
+

@@ -1,0 +1,3 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_167616])]/3
+is (), should ((: (merge/revision (merge/revision (rule-proof fact-A-impl-B fact-A) (rule-proof (no_inverse pm2.18) (ctx proof 172))) (rule-proof (no_inverse pm2.18i) (ctx proof 173))) (PropB) (STV 1.0 0.9642857142857143))). ❌ 

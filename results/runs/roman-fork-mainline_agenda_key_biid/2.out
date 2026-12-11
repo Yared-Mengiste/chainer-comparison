@@ -1,0 +1,9 @@
+Warning: foreach-flat is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: PointMass is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: materialize-proof is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: goal-by-id is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: aggregate-by-id is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: schedule-aggregate-heap is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: advance-frontier-waiter-heap is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+Warning: chainer is defined or imported after already being used; earlier expressions treat it as a plain symbol. Move the import or definition above the first use.
+ERROR: [Thread main] /home/yared/workspace/qwester/chainer-comparison/chainers/patrick/src/main.pl:123: user:main atom_concat/3: Arguments are not sufficiently instantiated
