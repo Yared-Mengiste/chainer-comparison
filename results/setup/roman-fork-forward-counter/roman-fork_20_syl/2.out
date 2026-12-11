@@ -1,0 +1,34 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+(BenchBefore ())
+true
+(rules (((($_252748) (kb 0 ($_252748 $_252784)) $_252790 $_252796) (($_252814) (kb 1 ($_252814 $_252748)) $_252856 $_252862) (CPU AndFormula ($_252796 $_252862) $_252904) (CPU MpFormula ((STV 1.0 1.0) $_252904) $_252976)) |- (: (kb $_253012 $_253018) ((no_inverse syl) (rule-proof conjunction $_252790 $_252856)) (Implication (Premises ($_252784)) (Conclusions ($_252814))) $_252976)))
+(: (kb 0 ($_252634 $_252640)) (ctx proof 0) $_252640 (STV 1.0 1.0))
+(: (kb 1 ($_252520 $_252526)) (ctx proof 1) $_252526 (STV 1.0 1.0))
+(rules (((: (kb $_253198 $_253204) $_253210 (alpha) $_253228) (CPU MpFormula ((STV 1.0 1.0) $_253228) $_253300)) |- (: (kb $_253198 $_253204) ((no_inverse f_alpha_bravo) $_253210) (bravo) $_253300)))
+(rules (((: (kb $_253450 $_253456) $_253462 (bravo) $_253480) (CPU MpFormula ((STV 1.0 1.0) $_253480) $_253552)) |- (: (kb $_253450 $_253456) ((no_inverse f_bravo_charlie) $_253462) (charlie) $_253552)))
+(rules (((: (kb $_253702 $_253708) $_253714 (charlie) $_253732) (CPU MpFormula ((STV 1.0 1.0) $_253732) $_253804)) |- (: (kb $_253702 $_253708) ((no_inverse f_charlie_delta) $_253714) (delta) $_253804)))
+(rules (((: (kb $_253954 $_253960) $_253966 (delta) $_253984) (CPU MpFormula ((STV 1.0 1.0) $_253984) $_254056)) |- (: (kb $_253954 $_253960) ((no_inverse f_delta_echo) $_253966) (echo) $_254056)))
+(rules (((: (kb $_254206 $_254212) $_254218 (echo) $_254236) (CPU MpFormula ((STV 1.0 1.0) $_254236) $_254308)) |- (: (kb $_254206 $_254212) ((no_inverse f_echo_foxtrot) $_254218) (foxtrot) $_254308)))
+(rules (((: (kb $_254458 $_254464) $_254470 (foxtrot) $_254488) (CPU MpFormula ((STV 1.0 1.0) $_254488) $_254560)) |- (: (kb $_254458 $_254464) ((no_inverse f_foxtrot_golf) $_254470) (golf) $_254560)))
+(rules (((: (kb $_254710 $_254716) $_254722 (golf) $_254740) (CPU MpFormula ((STV 1.0 1.0) $_254740) $_254812)) |- (: (kb $_254710 $_254716) ((no_inverse f_golf_hotel) $_254722) (hotel) $_254812)))
+(rules (((: (kb $_255768 $_255774) $_255780 (hotel) $_255798) (CPU MpFormula ((STV 1.0 1.0) $_255798) $_255870)) |- (: (kb $_255768 $_255774) ((no_inverse f_hotel_india) $_255780) (india) $_255870)))
+(rules (((: (kb $_259082 $_259088) $_259094 (india) $_259112) (CPU MpFormula ((STV 1.0 1.0) $_259112) $_259184)) |- (: (kb $_259082 $_259088) ((no_inverse f_india_juliett) $_259094) (juliett) $_259184)))
+(rules (((: (kb $_262396 $_262402) $_262408 (juliett) $_262426) (CPU MpFormula ((STV 1.0 1.0) $_262426) $_262498)) |- (: (kb $_262396 $_262402) ((no_inverse f_juliett_kilo) $_262408) (kilo) $_262498)))
+(rules (((: (kb $_265710 $_265716) $_265722 (kilo) $_265740) (CPU MpFormula ((STV 1.0 1.0) $_265740) $_265812)) |- (: (kb $_265710 $_265716) ((no_inverse f_kilo_lima) $_265722) (lima) $_265812)))
+(rules (((: (kb $_269024 $_269030) $_269036 (lima) $_269054) (CPU MpFormula ((STV 1.0 1.0) $_269054) $_269126)) |- (: (kb $_269024 $_269030) ((no_inverse f_lima_mike) $_269036) (mike) $_269126)))
+(rules (((: (kb $_272338 $_272344) $_272350 (mike) $_272368) (CPU MpFormula ((STV 1.0 1.0) $_272368) $_272440)) |- (: (kb $_272338 $_272344) ((no_inverse f_mike_november) $_272350) (november) $_272440)))
+(rules (((: (kb $_275652 $_275658) $_275664 (november) $_275682) (CPU MpFormula ((STV 1.0 1.0) $_275682) $_275754)) |- (: (kb $_275652 $_275658) ((no_inverse f_november_oscar) $_275664) (oscar) $_275754)))
+(rules (((: (kb $_278966 $_278972) $_278978 (oscar) $_278996) (CPU MpFormula ((STV 1.0 1.0) $_278996) $_279068)) |- (: (kb $_278966 $_278972) ((no_inverse f_oscar_papa) $_278978) (papa) $_279068)))
+(rules (((: (kb $_282280 $_282286) $_282292 (papa) $_282310) (CPU MpFormula ((STV 1.0 1.0) $_282310) $_282382)) |- (: (kb $_282280 $_282286) ((no_inverse f_papa_quebec) $_282292) (quebec) $_282382)))
+(rules (((: (kb $_285594 $_285600) $_285606 (quebec) $_285624) (CPU MpFormula ((STV 1.0 1.0) $_285624) $_285696)) |- (: (kb $_285594 $_285600) ((no_inverse f_quebec_romeo) $_285606) (romeo) $_285696)))
+(rules (((: (kb $_288908 $_288914) $_288920 (romeo) $_288938) (CPU MpFormula ((STV 1.0 1.0) $_288938) $_289010)) |- (: (kb $_288908 $_288914) ((no_inverse f_romeo_sierra) $_288920) (sierra) $_289010)))
+(rules (((: (kb $_292222 $_292228) $_292234 (sierra) $_292252) (CPU MpFormula ((STV 1.0 1.0) $_292252) $_292324)) |- (: (kb $_292222 $_292228) ((no_inverse f_sierra_tango) $_292234) (tango) $_292324)))
+(rules (((: (kb $_295536 $_295542) $_295548 (tango) $_295566) (CPU MpFormula ((STV 1.0 1.0) $_295566) $_295638)) |- (: (kb $_295536 $_295542) ((no_inverse f_tango_uniform) $_295548) (uniform) $_295638)))
+true
+true
+(partial bench_start_forward ())
+true
+(BenchCall true)
+(BenchForward ())
+(BenchMetrics ((query-metric agenda-steps (partial bench_forward_steps ()))))

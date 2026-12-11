@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout
 import csv
+import fcntl
 from io import StringIO
 import json
 from pathlib import Path
@@ -47,7 +48,14 @@ def endpoint(term, engine):
 def output_pair(term, engine):
     if not isinstance(term, list) or len(term) != 3 or term[0] != "Implication":
         return None
-    head, tail = (endpoint(t, engine) for t in term[1:])
+    parts = term[1:]
+    if engine == "roman-fork":
+        lhs, rhs = parts
+        if not (isinstance(lhs, list) and len(lhs) == 2 and lhs[0] == "Premises" and
+                isinstance(rhs, list) and len(rhs) == 2 and rhs[0] == "Conclusions"):
+            return None
+        parts = (lhs[1], rhs[1])
+    head, tail = (endpoint(t, engine) for t in parts)
     if head is not None and tail is not None:
         return head, tail
 
@@ -71,10 +79,15 @@ def native_results(engine, output, test_a):
         records = [(term, proof) for _, proof, term, _tv in answers]
         units = counters["expansions"]
     else:
+        if engine == "roman-fork" and only(output, "BenchCall")[1] != "true":
+            raise ValueError("The native forward call did not finish successfully")
         changed = only(output, "BenchForward")[1]
         records = [(term, proof) for term, _context, proof, _tv in changed]
-        units = counters["row-computes"]
-    return records, {"units": units, "rows_created": counters["rows-created"]}
+        units = counters["agenda-steps" if engine == "roman-fork" else "row-computes"]
+    work = {"units": units}
+    if engine == "roman":
+        work["rows_created"] = counters["rows-created"]
+    return records, work
 
 
 def score_trial(engine, raw, size, inputs):
@@ -84,6 +97,8 @@ def score_trial(engine, raw, size, inputs):
             raise ValueError("Unexpected Ben output relation")
         return {(r["h"], r["t"]) for r in records}, {"units": len(records)}, 0
     records, work = native_results(engine, raw, False)
+    if engine == "roman-fork":
+        inputs = inputs | {shape(term, {}) for term, *_ in only(raw, "BenchBefore")[1]}
     pairs, other = set(), set()
     for term, _proof in records:
         key = shape(term, {})
@@ -104,6 +119,8 @@ def source_shapes(engine, rules, size):
     else:
         kb = kb[:int(rules)]
     given = list(statements((TESTS / f"chain_{size}.metta").read_text()))
+    if engine == "roman-fork":
+        return {shape(s[2], {}) for s in kb + given}
     return {shape(native(s[2], engine), {}) for s in kb + given}
 
 
@@ -119,8 +136,8 @@ def save_score_file(path, content):
 
 def collect():
     for case in sorted(RUNS.iterdir()):
-        match = re.fullmatch(r"(ben|patrick|roman)_(ax-mp|\d+)(?:_(syl|100|500)"
-                             r"(?:_(?:factsfirst|belief600))?)?", case.name)
+        match = re.fullmatch(r"(ben|patrick|roman|roman-fork)_(ax-mp|\d+)(?:_(syl|100|500)"
+                             r"(?:_(?:factsfirst|belief600|agenda))?)?", case.name)
         if not match:
             continue
         engine, test, rules = match.groups()
@@ -131,10 +148,17 @@ def collect():
             timing = (case / f"{trial}.time").read_text()
             status = int(re.search(r"Exit status: (\d+)", timing)[1])
             base = {"case": case.name, "trial": trial, "exit": status}
+            if engine == "roman-fork" and size and (not status or list(forms(raw, "BenchMetrics"))):
+                if only(raw, "BenchCounterStarted")[1] != "true":
+                    raise ValueError(f"Missing forward work counter in {case}/{trial}")
             if status:
                 # A failed process has no completed answer set.
                 if any((case / f"{trial}.{ext}").exists() for ext in ("pairs", "score")):
                     raise ValueError(f"Found a score for failed trial {case}/{trial}")
+                if engine == "roman-fork" and list(forms(raw, "BenchMetrics")):
+                    _, name, count = only(raw, "BenchMetrics")[1][0]
+                    assert name == "agenda-steps"
+                    base["units"] = int(count)
                 yield base
                 continue
             if size is None:
@@ -159,8 +183,23 @@ def collect():
 
 if __name__ == "__main__":
     rows = list(collect())
-    with Path("results/inference_trials.tsv").open("w") as out:
-        fields = "case trial exit expected emitted correct wrong missed precision recall longest end units rows_created other ax_mp_proof"
-        writer = csv.DictWriter(out, fields.split(), delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    fields = ("case trial exit expected emitted correct wrong missed precision recall longest end "
+              "units rows_created other ax_mp_proof").split()
+    with Path("results/inference_trials.tsv").open("a+", newline="") as out:
+        fcntl.flock(out, fcntl.LOCK_EX)
+        out.seek(0)
+        reader = csv.DictReader(out, delimiter="\t")
+        if reader.fieldnames not in (None, fields):
+            raise ValueError("Unexpected trial columns")
+        saved = {(r["case"], r["trial"]): r for r in reader}
+        new = []
+        for row in rows:
+            key = row["case"], str(row["trial"])
+            if key not in saved:
+                new.append(row)
+            elif saved[key] != {field: str(row.get(field, "")) for field in fields}:
+                raise ValueError(f"Published trial disagrees with native output: {key}")
+        writer = csv.DictWriter(out, fields, delimiter="\t", lineterminator="\n")
+        if reader.fieldnames is None:
+            writer.writeheader()
+        writer.writerows(new)

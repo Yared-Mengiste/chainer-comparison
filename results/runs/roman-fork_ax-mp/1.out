@@ -1,0 +1,9 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+true
+(rules ((($_251770 (kb MAIN Nil) $_251800 $_251806) (($_251824) (kb 0 ($_251824 $_251770)) $_251866 $_251872) (CPU AndFormula ($_251806 $_251872) $_251914) (CPU MpFormula ((STV 1.0 1.0) $_251914) $_251986)) |- (: (kb $_252022 $_252028) ((no_inverse ax-mp) (rule-proof conjunction $_251800 $_251866)) ($_251824) $_251986)))
+(: (kb 0 ($_251662 $_251668)) (ctx proof 0) $_251668 (STV 1.0 1.0))
+(: (kb MAIN Nil) (no_inverse f_alpha) (alpha) (STV 1.0 1.0))
+(rules (((: (kb $_257012 $_257018) $_257024 (alpha) $_257042) (CPU MpFormula ((STV 1.0 1.0) $_257042) $_257114)) |- (: (kb $_257012 $_257018) ((no_inverse f_alpha_bravo) $_257024) (bravo) $_257114)))
+(BenchAnswers ((: (rule-proof (no_inverse f_alpha_bravo) (no_inverse f_alpha)) (bravo) (STV 1.0 0.9))))
+(BenchMetrics ((query-metric expansions 4)))

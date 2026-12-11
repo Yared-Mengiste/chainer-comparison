@@ -1,0 +1,19 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+(BenchCounterStarted true)
+(BenchBefore ())
+true
+(rules (((($_699604) (kb 0 ($_699604 $_699640)) $_699646 $_699652) (($_699670) (kb 1 ($_699670 $_699604)) $_699712 $_699718) (CPU AndFormula ($_699652 $_699718) $_699760) (CPU MpFormula ((STV 1.0 1.0) $_699760) $_699832)) |- (: (kb $_699868 $_699874) ((no_inverse syl) (rule-proof conjunction $_699646 $_699712)) (Implication (Premises ($_699640)) (Conclusions ($_699670))) $_699832)))
+(: (kb 0 ($_699490 $_699496)) (ctx proof 0) $_699496 (STV 1.0 1.0))
+(: (kb 1 ($_699376 $_699382)) (ctx proof 1) $_699382 (STV 1.0 1.0))
+(rules (((: (kb $_703122 $_703128) $_703134 (alpha) $_703152) (CPU MpFormula ((STV 1.0 1.0) $_703152) $_703224)) |- (: (kb $_703122 $_703128) ((no_inverse f_alpha_bravo) $_703134) (bravo) $_703224)))
+(rules (((: (kb $_706436 $_706442) $_706448 (bravo) $_706466) (CPU MpFormula ((STV 1.0 1.0) $_706466) $_706538)) |- (: (kb $_706436 $_706442) ((no_inverse f_bravo_charlie) $_706448) (charlie) $_706538)))
+(rules (((: (kb $_709750 $_709756) $_709762 (charlie) $_709780) (CPU MpFormula ((STV 1.0 1.0) $_709780) $_709852)) |- (: (kb $_709750 $_709756) ((no_inverse f_charlie_delta) $_709762) (delta) $_709852)))
+(rules (((: (kb $_713064 $_713070) $_713076 (delta) $_713094) (CPU MpFormula ((STV 1.0 1.0) $_713094) $_713166)) |- (: (kb $_713064 $_713070) ((no_inverse f_delta_echo) $_713076) (echo) $_713166)))
+(rules (((: (kb $_716378 $_716384) $_716390 (echo) $_716408) (CPU MpFormula ((STV 1.0 1.0) $_716408) $_716480)) |- (: (kb $_716378 $_716384) ((no_inverse f_echo_foxtrot) $_716390) (foxtrot) $_716480)))
+true
+true
+true
+(BenchCall true)
+(BenchForward ())
+(BenchMetrics ((query-metric agenda-steps 0)))

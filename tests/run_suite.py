@@ -58,12 +58,19 @@ def loads(translated):
 
 
 def load_succeeded(engine, size):
-    case = RUNS / f"translated_{engine}_{size}"
+    if engine == "roman-fork":
+        case = RUNS / f"load_{engine}_{size}"
+        labels = re.findall(r"\(no_inverse ([^\s()]+)\)", Path("data/metamath_axioms.metta").read_text())
+        expected = set(labels[:size])
+    else:
+        case = RUNS / f"translated_{engine}_{size}"
     for trial in range(1, REPEATS + 1):
         if "Exit status: 0\n" not in (case / f"{trial}.time").read_text():
             return False
         out = (case / f"{trial}.out").read_text()
-        if engine == "patrick":
+        if engine == "roman-fork":
+            accepted = len(expected) == size and fork_labels(out) == expected
+        elif engine == "patrick":
             accepted = f"(BenchCount rules {size})" in out
         else:
             loaded = [line for line in out.splitlines() if line.startswith("(BenchLoaded ")]
@@ -71,6 +78,17 @@ def load_succeeded(engine, size):
         if not accepted:
             return False
     return True
+
+
+def fork_forward():
+    for rules in ("syl", 100, 500):
+        if isinstance(rules, int) and not load_succeeded("roman-fork", rules):
+            print(f"roman-fork {rules} load blocked; see {RUNS}/load_roman-fork_{rules}", flush=True)
+            continue
+        kb = "data/metamath_axioms.metta" if rules == 500 else f"tests/kb_{rules}.metta"
+        for size in (5, 10, 20):
+            fork_case(f"roman-fork_{size}_{rules}_agenda", kb, f"tests/chain_{size}.metta",
+                      "tests/roman-fork-forward.metta")
 
 
 def inference():
@@ -112,7 +130,7 @@ def startup():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
-                                          "fork-smoke", "fork-load"])
+                                          "fork-smoke", "fork-load", "fork-inference"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -122,6 +140,10 @@ if __name__ == "__main__":
                 "chainers/roman-fork/pettachainer/metta/metamath/scripts/run_tests.py"])
     elif stage == "fork-load":
         fork_load()
+    elif stage == "fork-inference":
+        fork_case("roman-fork_ax-mp", "tests/kb_ax-mp.metta", "tests/ax_mp_facts.metta",
+                  "tests/roman-fork-ax-mp.metta", "tests/roman-fork-expansions.metta")
+        fork_forward()
     elif stage == "inference":
         inference()
     elif stage == "sensitivity":

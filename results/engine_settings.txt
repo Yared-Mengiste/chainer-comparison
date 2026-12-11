@@ -10,3 +10,13 @@ Ben Knowledge (records, max_depth=3, type_count=24, min_type_count=3, seed=0)
 Ben derive (self, s_min=0.5, c_min=0.25, fit_min=0.02, cap=400000, log=None)
 Ben typed relations 30 composition rules 23
 Ben stated strength 0.85 is_a composition evidence multiplier 0.9
+
+Roman (May 2026 version, original KB), unchanged default agenda
+tests/roman-fork-forward.metta:6:!(BenchCall (forward-chain 100 kb))
+tests/roman-fork-ax-mp.metta:1:!(BenchAnswers (collapse (query 100 kb (: $proof (bravo) $tv))))
+94:(= (forward-build-agenda $kb)
+170:(= (forward-loop $steps $kb $agenda)
+175:               (forward-loop (- $steps 1) $kb (forward-step-fact $steps $kb $rest $fact))
+217:(= (forward-chain $steps $kb)
+278:(= (expand-goal-heap $agenda $steps $score $gid)
+283:             (chainer-add-atom &goal ($gid $depth $goal true $pending))))
