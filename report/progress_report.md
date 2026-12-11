@@ -42,8 +42,6 @@ Ben had the best recall at 10 and 20 links and the fastest end-to-end time on fl
 
 ## Questions for the mentor
 
-- Roman's ingest module defines `compileadd`. It compiled the translated `idi`, but its `compileadd/2` rejected the original `Premises` wrapper with a `rule_syntax` error. Can you confirm the intended chainer and revision for this file, and whether these translations are acceptable? [Implementation](../chainers/roman/pettachainer/metta/runtime/ingest.metta) · [Original error](../results/setup/first_raw_roman.out) · [Translated load](../results/runs/translated_roman_10/1.out)
 - Should Ben count as a contender given its flat-triple interface?
-- What counts as quality for compression beyond endpoint precision and recall?
 
 **Planned for next week.** Sweep chain length, rule count and search budget on a larger KB subset, then plot recall, search work, wall time and peak memory.
