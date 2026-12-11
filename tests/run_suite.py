@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -10,6 +11,38 @@ from measure import measure, RUNS, REPEATS
 
 def petta(engine, *files):
     return ["sh", "tests/petta.sh", engine, f"tests/load_{engine}.metta", *map(str, files)]
+
+
+def fork_case(case, *files):
+    measure(case, ["sh", "tests/petta.sh", "roman-fork"],
+            metta_files=("tests/load_roman-fork.metta", *files))
+
+
+def fork_load():
+    kb = Path("data/metamath_axioms.metta")
+    source = kb.read_bytes()
+    for size in (10, 100, 500):
+        path = kb if size == 500 else Path(f"tests/kb_{size}.metta")
+        if not source.startswith(path.read_bytes()):
+            raise ValueError(f"{path} differs from the original KB")
+        fork_case(f"load_roman-fork_{size}", path)
+        case = RUNS / f"load_roman-fork_{size}"
+        labels = re.findall(rb"\(no_inverse ([^\s()]+)\)", path.read_bytes())
+        assert len(set(labels)) == len(labels) == size
+        trials = [fork_labels((case / f"{n}.out").read_text()) for n in range(1, REPEATS + 1)]
+        with (case / "accepted.tsv").open("x") as out:
+            print("statement", "label", *(f"trial_{n}" for n in range(1, REPEATS + 1)),
+                  sep="\t", file=out)
+            for index, label in enumerate(labels, 1):
+                name = label.decode()
+                print(index, name, *(int(name in trial) for trial in trials), sep="\t", file=out)
+    fork_case("roman-fork_startup")
+
+
+def fork_labels(output):
+    """Original proof labels in the native fact and rule additions returned by compileadd."""
+    return {label for line in output.splitlines() if line.startswith(("(rules ", "(: "))
+            for label in re.findall(r"\(no_inverse ([^\s()]+)\)", line)}
 
 
 def loads(translated):
@@ -78,7 +111,8 @@ def startup():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup", "fork-smoke"])
+    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
+                                          "fork-smoke", "fork-load"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -86,6 +120,8 @@ if __name__ == "__main__":
                                         "rev-parse", "--short=7", "HEAD"], text=True).strip()
         measure(f"roman-fork_own_tests_{host}", ["python3", "-u",
                 "chainers/roman-fork/pettachainer/metta/metamath/scripts/run_tests.py"])
+    elif stage == "fork-load":
+        fork_load()
     elif stage == "inference":
         inference()
     elif stage == "sensitivity":

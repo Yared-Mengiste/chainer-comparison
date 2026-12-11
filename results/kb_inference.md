@@ -9,8 +9,11 @@ Each startup trial started a fresh process and stopped after import, before read
 | Engine | Import-only wall median (s) | Trials |
 |---|---:|---|
 | Roman | 44.00 | [raw](runs/roman_startup/) |
+| Roman (May 2026 version, original KB) | 1.98 | [raw](runs/roman-fork_startup/) |
 | Patrick | 0.82 | [raw](runs/patrick_startup/) |
 | Ben | 0.18 | [raw](runs/ben_startup/) |
+
+The May fork used the same native import for startup and inference. Its three import-only processes all exited successfully, with a median peak RSS of 24,616 KiB. [Startup trials](runs/roman-fork_startup/)
 
 The **Approx. reasoning (s)** column gives **approximate reasoning time (wall − startup median)**. The difference includes KB loading and output. At 20 links with `syl`, Roman’s 43.98 s workload median was slightly shorter than its import-only median. The −0.02 s difference reflects variation between independent trials. Startup also accounts for most of the 51.46 s Roman took to reach the first error in the original file. [20-link trials](runs/roman_20_syl/) · [Original-file load](kb_load.md)
 

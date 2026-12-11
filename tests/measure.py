@@ -13,9 +13,19 @@ RUNS = Path("results/runs")
 REPEATS = 3
 
 
-def measure(case, command):
+def measure(case, command, *, metta_files=()):
     dest = RUNS / case
     dest.mkdir(parents=True)
+    if metta_files:
+        # The fork's pinned CLI accepts a single file. Assemble it outside the timer.
+        entry = dest / "input.metta"
+        with entry.open("xb") as stream:
+            for path in metta_files:
+                source = Path(path).read_bytes()
+                stream.write(source)
+                if not source.endswith(b"\n"):
+                    stream.write(b"\n")
+        command = [*command, str(entry)]
     env = dict(os.environ, LC_ALL="C.UTF-8", PYTHONHASHSEED="0", OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                PETTA_LOAD_CACHE=str(Path(".runtime/load-cache").resolve()))
