@@ -80,15 +80,16 @@ def load_succeeded(engine, size):
     return True
 
 
-def fork_forward():
+def fork_forward(*, seeded=False):
+    driver = "tests/roman-fork-forward-seeded.metta" if seeded else "tests/roman-fork-forward.metta"
+    suffix = "seeded" if seeded else "agenda"
     for rules in ("syl", 100, 500):
         if isinstance(rules, int) and not load_succeeded("roman-fork", rules):
             print(f"roman-fork {rules} load blocked; see {RUNS}/load_roman-fork_{rules}", flush=True)
             continue
         kb = "data/metamath_axioms.metta" if rules == 500 else f"tests/kb_{rules}.metta"
         for size in (5, 10, 20):
-            fork_case(f"roman-fork_{size}_{rules}_agenda", kb, f"tests/chain_{size}.metta",
-                      "tests/roman-fork-forward.metta")
+            fork_case(f"roman-fork_{size}_{rules}_{suffix}", kb, f"tests/chain_{size}.metta", driver)
 
 
 def backward_endpoint():
@@ -141,7 +142,8 @@ def startup():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
-                                          "fork-smoke", "fork-load", "fork-inference", "backward-endpoint"])
+                                          "fork-smoke", "fork-load", "fork-inference", "fork-seeded",
+                                          "backward-endpoint"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -155,6 +157,8 @@ if __name__ == "__main__":
         fork_case("roman-fork_ax-mp", "tests/kb_ax-mp.metta", "tests/ax_mp_facts.metta",
                   "tests/roman-fork-ax-mp.metta", "tests/roman-fork-expansions.metta")
         fork_forward()
+    elif stage == "fork-seeded":
+        fork_forward(seeded=True)
     elif stage == "backward-endpoint":
         backward_endpoint()
     elif stage == "inference":
