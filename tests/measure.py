@@ -22,6 +22,7 @@ def measure(case, command):
     args = ["taskset", "-c", "0", "timeout", "300", *command]
     (dest / "command.json").write_text(json.dumps(args) + "\n")
     for trial in range(1, REPEATS + 1):
+        env["BENCH_TRIAL_PREFIX"] = str((dest / str(trial)).resolve())
         with (dest / f"{trial}.out").open("wb") as output:
             run = subprocess.run(["/usr/bin/time", "-v", "-o", dest / f"{trial}.time", *args],
                                  stdin=subprocess.DEVNULL, stdout=output,

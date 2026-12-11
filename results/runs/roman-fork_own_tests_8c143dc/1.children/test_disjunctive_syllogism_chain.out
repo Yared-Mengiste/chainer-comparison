@@ -1,0 +1,13 @@
+Not specialized DistMap2Formula_Spec_[+]/4
+Not specialized DistMapFormula_Spec_[partial(lambda_11,[_])]/3
+is ((: (merge/revision (rule-proof (no_inverse pm2.18) (ctx proof 172)) (rule-proof (no_inverse pm2.18i) (ctx proof 173))) (PropS) (STV 1.0 0.9473684210526316))), should ((: (merge/revision (rule-proof (no_inverse pm2.18) (ctx proof 172)) (rule-proof (no_inverse pm2.18i) (ctx proof 173))) (PropS) (STV 1.0 0.9473684210526316))). ✅ 
+true
+true
+true
+(: (kb MAIN Nil) fact-P-and-Q (And (PropP) (PropQ)) (STV 1.0 1.0))
+(rules (((: (kb MAIN Nil) $_882942 (And (PropP) (PropQ)) $_882984) (CPU AndProjection ($_882984) $_883020)) |- (: (kb MAIN Nil) (proj 0 $_882942) (PropP) $_883020)))
+(rules (((: (kb MAIN Nil) $_882720 (And (PropP) (PropQ)) $_882762) (CPU AndProjection ($_882762) $_882798)) |- (: (kb MAIN Nil) (proj 1 $_882720) (PropQ) $_882798)))
+(rules (((: (kb $_883752 $_883758) $_883764 (PropP) $_883782) (CPU MpFormula ((STV 1.0 1.0) $_883782) $_883854)) |- (: (kb $_883752 $_883758) (fact-P-impl-R-or-S $_883764) (Or (PropR) (PropS)) $_883854)))
+(rules (((: (kb $_883272 $_883278) $_883284 (PropP) $_883302) (: (kb $_883272 $_883278) $_883344 (Or (PropR) (PropS)) $_883386) (CPU InversionFormula ($_883302 $_883386 (STV 1.0 1.0)) $_883464) (: (kb $_883272 $_883278) $_883506 (Or (PropR) (PropS)) $_883548) (CPU MpFormula ($_883464 $_883548) $_883302)) |- (: (kb $_883272 $_883278) ((inverted fact-P-impl-R-or-S with $_883284 $_883344) $_883506) (PropP) $_883302)))
+(: (kb MAIN Nil) fact-not-R (Not (PropR)) (STV 1.0 1.0))
+true

@@ -1,0 +1,13 @@
+#!/bin/sh
+# run_tests.py captures its children's output and only prints a pass/fail summary.
+set -eu
+driver=$(dirname "$0")/../petta.sh
+logs=${BENCH_TRIAL_PREFIX}.children
+mkdir -p "$logs"
+name=$(basename "$1" .metta)
+set -C
+status=0
+sh "$driver" roman-fork "$@" >"$logs/$name.out" 2>"$logs/$name.err" || status=$?
+cat "$logs/$name.out"
+cat "$logs/$name.err" >&2
+exit "$status"

@@ -11,7 +11,13 @@ fi
 case "$1" in
     patrick) host=patrick ;;
     roman) host=roman-petta ;;
-    *) echo "usage: sh tests/petta.sh {patrick|roman} FILE.metta ..." >&2; exit 2 ;;
+    roman-fork)
+        # The host accepts one entry file. Use the fork's documented working directory.
+        [ "$#" -eq 2 ] || { echo "roman-fork takes one .metta file" >&2; exit 2; }
+        input=$(realpath "$2")
+        cd "$root/chainers/roman-fork/pettachainer/metta"
+        exec sh "$root/chainers/roman-fork-petta/run.sh" "$input" -s ;;
+    *) echo "usage: sh tests/petta.sh {patrick|roman|roman-fork} FILE.metta ..." >&2; exit 2 ;;
 esac
 shift
 exec sh "$root/chainers/$host/run.sh" "$@" -s

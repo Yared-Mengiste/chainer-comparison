@@ -1,6 +1,8 @@
 """Run a benchmark stage serially from the repository root."""
 import argparse
+import os
 from pathlib import Path
+import subprocess
 import sys
 
 from measure import measure, RUNS, REPEATS
@@ -76,9 +78,15 @@ def startup():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup"])
+    parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup", "fork-smoke"])
     stage = parser.parse_args().stage
-    if stage == "inference":
+    if stage == "fork-smoke":
+        os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
+        host = subprocess.check_output(["git", "-C", "chainers/roman-fork-petta",
+                                        "rev-parse", "--short=7", "HEAD"], text=True).strip()
+        measure(f"roman-fork_own_tests_{host}", ["python3", "-u",
+                "chainers/roman-fork/pettachainer/metta/metamath/scripts/run_tests.py"])
+    elif stage == "inference":
         inference()
     elif stage == "sensitivity":
         sensitivity()

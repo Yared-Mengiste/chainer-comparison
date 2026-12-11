@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "timeout", "300", "python3", "-u", "chainers/roman-fork/pettachainer/metta/metamath/scripts/run_tests.py"]
