@@ -4,7 +4,7 @@ Test A asks for `bravo` from `alpha`, `alpha → bravo` and the KB's `ax-mp`. Fo
 
 ## Startup overhead
 
-Each startup trial started a fresh process and stopped after import, before reading a benchmark KB or running a query. Roman and Patrick used their inference drivers’ library imports, including Roman’s cached import. Ben’s Python interpreter imported the benchmark adapter and its NumPy dependency. The `startup` stage uses the same runner and three serial trials per engine. [Run commands](../tests/run_suite.py) · [Timing and CPU settings](../tests/measure.py)
+Each startup trial started a fresh process and stopped after import, before reading a benchmark KB or running a query. Patrick and the Roman versions used their inference drivers’ library imports, including the latest Roman’s cached import. Ben’s Python interpreter imported the benchmark adapter and its NumPy dependency. The `startup` and `fork-load` stages use the same runner and three serial trials per engine. Unqualified Roman rows below refer to the latest Roman. [Run commands](../tests/run_suite.py) · [Timing and CPU settings](../tests/measure.py)
 
 | Engine | Import-only wall median (s) | Trials |
 |---|---:|---|

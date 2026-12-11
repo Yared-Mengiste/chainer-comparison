@@ -1,14 +1,15 @@
 # Metamath chainer comparison
 
-This benchmark tests whether two MeTTa inference engines can load a 500-statement Metamath knowledge base and prove a fact by modus ponens (`ax-mp`). It compares the indirect links they derive on chains of 5, 10, and 20 links with those found by a Python reasoner. [Progress report](report/progress_report.md) · [Engine comparison](results/concepts_table.md)
+This benchmark tests whether Patrick's chainer and two versions of Roman's chainer can load a 500-statement Metamath knowledge base and prove a fact by modus ponens (`ax-mp`). It compares the indirect links they derive on chains of 5, 10, and 20 links with those found by Ben's Python reasoner. [Progress report](report/progress_report.md) · [Engine comparison](results/concepts_table.md)
 
 | Engine | Metamath load result | Indirect pairs found on the 10-link chain |
 | --- | --- | --- |
 | Patrick’s PLN library for PeTTa | Held all 500 translated statements | 8 of 45 |
-| Roman’s PeTTaChainer | Accepted 396 translated statements before rejecting `pm3.24` | 1 of 45 |
+| Roman (latest, translated) | Accepted 396 translated statements before rejecting `pm3.24` | 1 of 45 |
+| Roman (May 2026 version, original KB) | Accepted all 500 original statements | 0 of 45 |
 | Ben’s Run 30-NESS Python reasoner | Accepts flat triples only | 9 of 45 |
 
-Both PeTTa engines rejected the original input at the first statement, `idi`. With translated inputs, both derived `bravo` from `alpha` and `alpha → bravo` using `ax-mp`. The chain column uses the syllogism rule (`syl`) alone for the PeTTa engines and one pass over the same edges as `is_a` triples for Ben. [Load results](results/kb_load.md) · [Inference results](results/kb_inference.md) · [Engine settings](results/engine_settings.txt)
+Patrick and the latest Roman rejected the original input at `idi`. Their translated proofs of `bravo` named `ax-mp`. The May fork read the original KB natively and proved `bravo` directly from the two supplied facts. The chain column uses `syl` alone in forward search for the PeTTa engines and one pass over the same edges as `is_a` triples for Ben. The backward endpoint experiment asks for a single implication. [Load results](results/kb_load.md) · [Inference results](results/kb_inference.md) · [Backward endpoint query](results/kb_inference.md#backward-endpoint-query)
 
 ## Check a recorded result
 
@@ -50,6 +51,9 @@ python tests/run_suite.py translated
 python tests/run_suite.py inference
 python tests/run_suite.py sensitivity
 python tests/run_suite.py startup
+python tests/run_suite.py fork-load
+python tests/run_suite.py fork-inference
+python tests/run_suite.py backward-endpoint
 python tests/score_runs.py
 ```
 
