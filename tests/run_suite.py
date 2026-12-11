@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from measure import measure, RUNS, REPEATS
 
@@ -126,6 +127,38 @@ def backward_endpoint():
                       "tests/roman_endpoint.metta"))
 
 
+def fork_backward_probe(case, rule_files, *observers):
+    fork_case(case, *rule_files, "tests/chain_10.metta", *observers, "tests/roman-fork-endpoint.metta",
+              "tests/roman-fork-expansions.metta", "tests/probes/roman-fork-backward-state.metta")
+
+
+def fork_backward_rule_control():
+    source = Path("tests/kb_100.metta").read_bytes()
+    header, *statements = source.split(b"!(compileadd")
+    omitted = {b"ax-mp", b"mp2", b"mp2b"}
+    labels = [re.search(rb"\(no_inverse ([^ )]+)\)", stmt)[1] for stmt in statements]
+    assert len(set(labels)) == len(labels) == 100 and omitted.issubset(labels)
+    kept = [stmt for stmt, label in zip(statements, labels) if label not in omitted]
+    with TemporaryDirectory() as temp:
+        kb = Path(temp) / "kb_without_open_rules.metta"
+        kb.write_bytes(b"!(compileadd".join([header, *kept]))
+        fork_backward_probe("roman-fork_backward_10_without_ax-mp_mp2_mp2b", [kb])
+
+
+def fork_backward_diagnostics():
+    trace = "tests/probes/roman-fork-backward-trace.metta"
+    choices = "tests/probes/roman-fork-backward-choices.metta"
+    open_premises = "tests/probes/roman-fork-open-premises.metta"
+    first100 = ["tests/kb_100.metta"]
+    for rules in (100, "syl"):
+        fork_backward_probe(f"roman-fork_backward_trace_10_{rules}", [f"tests/kb_{rules}.metta"], trace)
+    fork_backward_probe("roman-fork_backward_choices_10_100", first100, trace, choices)
+    fork_backward_probe("roman-fork_backward_open_10_100", first100, trace, open_premises)
+    fork_backward_probe("roman-fork_backward_open_10_ax-mp_syl", ["tests/kb_ax-mp.metta", "tests/kb_syl.metta"],
+                        trace, open_premises)
+    fork_backward_rule_control()
+
+
 def inference():
     for engine in ("patrick", "roman"):
         translated = Path("tests/translated") / engine
@@ -166,7 +199,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
                                           "fork-smoke", "fork-load", "fork-inference", "fork-seeded",
-                                          "fork-agenda-error", "backward-endpoint"])
+                                          "fork-agenda-error", "backward-endpoint", "fork-backward-diagnostics"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -186,6 +219,8 @@ if __name__ == "__main__":
         fork_agenda_error()
     elif stage == "backward-endpoint":
         backward_endpoint()
+    elif stage == "fork-backward-diagnostics":
+        fork_backward_diagnostics()
     elif stage == "inference":
         inference()
     elif stage == "sensitivity":

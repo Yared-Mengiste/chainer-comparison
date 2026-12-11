@@ -138,6 +138,19 @@ The fork proved the endpoint with `syl` loaded by assuming `alpha` and applying 
 
 </details>
 
+### Why the fork stopped after six expansions
+
+With the first 100 rules, `term-confidence` scored an unbound proposition in a rule premise. Its pattern for an internal `CPU` operation also matched that premise and bound the proposition to the literal symbol `CPU`. The trace records the same term before and after scoring. The waiting rules for this subgoal were `ax-mp`, `mp2` and `mp2b`. When the fork expanded the resulting `(CPU (kb MAIN Nil) …)` goal, `leaf-evidence-for-result` failed on its direct result. [Scoring and waiting rules](runs/roman-fork_backward_open_10_100/1.out) · [Failure trace](runs/roman-fork_backward_choices_10_100/1.out) · [Confidence clauses](../chainers/roman-fork/pettachainer/metta/chainer_utils.metta#L32)
+
+The fork marks a goal expanded before processing its results. On failure Prolog backtracked to an earlier queue, but the stored expansion flags persisted. The trace first shows `india` queued behind the failing goal. On the retried branch `india` was still marked pending in the goal table but had disappeared from the queue. The fork skipped entries already marked expanded and returned an empty answer with six such flags. Its internal step counter starts at 101 for the public budget of 100. The terminal trace reads `(BenchSearch 99 0)`, meaning 99 on the surviving branch's counter and zero queued items. With `syl` alone the queue proceeded from `juliett` to `india` and the rest of the chain. [Queue visits and final goal table](runs/roman-fork_backward_choices_10_100/1.out) · [Single-rule trace](runs/roman-fork_backward_trace_10_syl/1.out) · [Expansion and queue implementation](../chainers/roman-fork/pettachainer/metta/backward_chainer.metta#L278)
+
+Two controls used the same 10 links and endpoint query. Adding just `ax-mp` to `syl` reproduced the premature stop. Removing the three observed waiting rules from the first 100, preserving the other 97 in order, restored the full endpoint proof in every trial. The timings in this diagnostic table include each control's probes. Run `python3 tests/run_suite.py fork-backward-diagnostics` in fresh case directories to reproduce the traces and controls. [Diagnostic runner](../tests/run_suite.py) · [First-100 reference trace](runs/roman-fork_backward_trace_10_100/)
+
+| Rules in the control | Endpoint (hits/trials) | Expanded goals | Wall median (s) | Peak RSS median (KiB) | Trials |
+|---|---|---:|---:|---:|---|
+| `ax-mp` and `syl` | 0/3 | 4 | 3.00 | 30,016 | [raw](runs/roman-fork_backward_open_10_ax-mp_syl/) |
+| First 100 except `ax-mp`, `mp2`, `mp2b` | 3/3 | 32 | 5.74 | 56,940 | [raw and proof](runs/roman-fork_backward_10_without_ax-mp_mp2_mp2b/) |
+
 ## Reading the measurements
 
 - Wall time, peak RSS and inference metrics are medians of three independent processes per workload. Wall time covers startup, loading, reasoning and output. The runner pins CPU 0, applies `timeout 300`, sets numerical library thread counts to one and collects Linux peak RSS with `/usr/bin/time -v`. Input generation and scoring occur outside the timer. [Runner](../tests/measure.py) · [Environment](env.txt) · [Trial-level metrics](inference_trials.tsv)
