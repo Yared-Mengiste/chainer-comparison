@@ -79,6 +79,41 @@ All rows use the same translated 10-link chain. The original driver passes rules
 
 To reproduce the variants in fresh run directories, use `python tests/run_suite.py sensitivity` and then `python tests/score_runs.py`. The runner requires a new case directory for each measurement.
 
+## Backward endpoint query
+
+Each trial loaded the 10-link chain and asked once for `alpha → kilo` with a backward budget of 100. The latest Roman read its existing translations. The May fork read the original rules and chain. A hit requires the exact requested implication in the returned answers. The table reports medians from three fresh processes. This query measures whether the engine can prove one named goal. Test B measures the set of pairs produced in a forward pass. [Latest Roman query](../tests/roman_endpoint.metta) · [May fork query](../tests/roman-fork-endpoint.metta) · [Runner](../tests/run_suite.py)
+
+| Engine | KB rules | Endpoint (hits/trials) | Expansions | Wall (s) | Peak RSS (KiB) | Trials |
+|---|---|---|---:|---:|---:|---|
+| Roman (latest, translated) | syl | Not found (0/3) | 100 | 163.09 | 587,160 | [raw](runs/roman_backward_10_syl/) |
+| Roman (latest, translated) | 100 | Not found (0/3) | 100 | 204.05 | 579,968 | [raw](runs/roman_backward_10_100/) |
+| Roman (May 2026 version, original KB) | syl | Found (3/3) | 21 | 2.42 | 30,040 | [raw](runs/roman-fork_backward_10_syl/) |
+| Roman (May 2026 version, original KB) | 100 | Not found (0/3) | 6 | 3.24 | 56,704 | [raw](runs/roman-fork_backward_10_100/) |
+
+The fork proved the endpoint with `syl` loaded by assuming `alpha` and applying each supplied implication in order. All three trials returned the same proof and truth value. With the first 100 rules, which still include `syl`, the fork returned an empty answer after six goal expansions. The latest Roman used 100 expansions in each condition and returned empty answers. Run `python3 tests/run_suite.py backward-endpoint` to reproduce the four cases in fresh run directories. [Source rule labels](runs/load_roman-fork_100/accepted.tsv) · [Native proof](runs/roman-fork_backward_10_syl/1.out)
+
+<details>
+<summary>Full native answer from the May fork with syl alone</summary>
+
+```metta
+(:
+  (rule-proof (no_inverse f_juliett_kilo)
+    (rule-proof (no_inverse f_india_juliett)
+      (rule-proof (no_inverse f_hotel_india)
+        (rule-proof (no_inverse f_golf_hotel)
+          (rule-proof (no_inverse f_foxtrot_golf)
+            (rule-proof (no_inverse f_echo_foxtrot)
+              (rule-proof (no_inverse f_delta_echo)
+                (rule-proof (no_inverse f_charlie_delta)
+                  (rule-proof (no_inverse f_bravo_charlie)
+                    (rule-proof (no_inverse f_alpha_bravo)
+                      (ctx proof 2)))))))))))
+  (Implication (Premises (alpha)) (Conclusions (kilo)))
+  (STV 1.0 0.34867844010000015))
+```
+
+</details>
+
 ## Reading the measurements
 
 - Wall time, peak RSS and inference metrics are medians of three independent processes per workload. Wall time covers startup, loading, reasoning and output. The runner pins CPU 0, applies `timeout 300`, sets numerical library thread counts to one and collects Linux peak RSS with `/usr/bin/time -v`. Input generation and scoring occur outside the timer. [Runner](../tests/measure.py) · [Environment](env.txt) · [Trial-level metrics](inference_trials.tsv)

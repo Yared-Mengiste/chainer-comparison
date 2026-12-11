@@ -91,6 +91,17 @@ def fork_forward():
                       "tests/roman-fork-forward.metta")
 
 
+def backward_endpoint():
+    translated = Path("tests/translated/roman")
+    for rules in ("syl", 100):
+        fork_case(f"roman-fork_backward_10_{rules}", f"tests/kb_{rules}.metta",
+                  "tests/chain_10.metta", "tests/roman-fork-endpoint.metta",
+                  "tests/roman-fork-expansions.metta")
+        measure(f"roman_backward_10_{rules}",
+                petta("roman", translated / f"kb_{rules}.metta", translated / "chain_10.metta",
+                      "tests/roman_endpoint.metta"))
+
+
 def inference():
     for engine in ("patrick", "roman"):
         translated = Path("tests/translated") / engine
@@ -130,7 +141,7 @@ def startup():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["raw", "translated", "inference", "sensitivity", "startup",
-                                          "fork-smoke", "fork-load", "fork-inference"])
+                                          "fork-smoke", "fork-load", "fork-inference", "backward-endpoint"])
     stage = parser.parse_args().stage
     if stage == "fork-smoke":
         os.environ["PATH"] = str(Path("tests/roman-fork-smoke").resolve()) + os.pathsep + os.environ["PATH"]
@@ -144,6 +155,8 @@ if __name__ == "__main__":
         fork_case("roman-fork_ax-mp", "tests/kb_ax-mp.metta", "tests/ax_mp_facts.metta",
                   "tests/roman-fork-ax-mp.metta", "tests/roman-fork-expansions.metta")
         fork_forward()
+    elif stage == "backward-endpoint":
+        backward_endpoint()
     elif stage == "inference":
         inference()
     elif stage == "sensitivity":
